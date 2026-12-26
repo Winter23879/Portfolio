@@ -1,1089 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>Winter — Creative Director, UI/UX Designer &amp; Dev Architect</title>
-  <meta name="description" content="Winter is a multidisciplinary Creative Director, UI/UX Architect, and Creative Developer crafting award-winning digital experiences, cinematic visuals, and modern web applications.">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@1,300;1,400&family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090c10">
+  <title>Winter · Independent designer and web developer</title>
+  <meta name="description" content="Websites, interfaces and film editing by Winter in Nellore, India. Selected projects include Inkwell Reveries, Abhi Furniture Mall and Rana Stores.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=480&h=620&fit=crop&q=80">
+  <script src="js/main.js" defer></script>
+  <script src="js/cinema.js" defer></script>
 </head>
-<body class="theme-cyan">
-
-  <!-- Ambient Lightsaber Scroll Progress Bar -->
-  <div class="saber-bar" id="saberBar" aria-hidden="true">
-    <div class="saber-fill" id="saberFill"></div>
-    <div class="saber-tip" id="saberTip"></div>
-  </div>
-
-  <!-- Interactive Custom Cursor -->
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-ring" id="cursorRing"><span class="cursor-text" id="cursorText"></span></div>
-
-  <!-- Toast Notification for Theme Switch -->
-  <div class="toast-notification" id="toastNotification" role="alert" aria-live="polite">
-    <span class="toast-swatch" id="toastSwatch"></span>
-    <span class="toast-msg" id="toastMsg">Palette: Cyan Aurora</span>
-  </div>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar" id="navbar">
-    <a href="#home" class="nav-logo" aria-label="Winter Home">WINTER</a>
-    
-    <ul class="nav-links">
-      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-      <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
-      <li><a href="#works" class="nav-link" data-section="works">Works</a></li>
-      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-    </ul>
-
-    <div class="nav-actions">
-      <!-- 8-Palette Random Theme Switcher -->
-      <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Switch complete color palette" title="Click to transform color atmosphere">
-        <span class="theme-color-dot" id="themeColorDot"></span>
-        <span class="theme-name" id="themeNameLabel">Cyan Aurora</span>
-        <span class="theme-shuffle-icon">✦</span>
-      </button>
-
-      <!-- Magnetic Resume Button -->
-      <a href="resume.pdf" class="nav-resume" id="resumeBtn" target="_blank" rel="noopener noreferrer">
-        <span class="resume-label">Résumé</span>
-        <span class="resume-arrow">↗</span>
+<body id="home">
+  <a class="skip" href="#works">Skip to projects</a>
+  <div class="notice">Available for freelance work. <a href="#contact">Get in touch</a></div>
+  <header>
+    <a class="logo" href="#home"><img src="assets/mark.svg" alt="">Winter</a>
+    <nav id="links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#works">Selected work</a>
+      <a href="#about">About me</a>
+      <a href="#questions">FAQ</a>
+    </nav>
+    <div class="actions">
+      <a class="pill round" href="https://wa.me/917997973038" aria-label="Message Winter on WhatsApp">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 17a9.4 9.4 0 1 1 3.2 3.1L2.7 21.4Z"/><path fill="currentColor" stroke="none" d="M8 7q1-.7 1.6.3l1 2q.2.5-1 1.6 1 2.1 3.6 3.1l1.2-1.4 2.8 1.3q.4 2.4-2.4 2.8C11 16.5 5.1 10.6 8 7Z"/></svg>
       </a>
-
-      <!-- Mobile Hamburger Toggle -->
-      <button class="nav-toggle" id="navToggle" aria-label="Open mobile navigation">
-        <span class="bar"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </button>
+      <a class="pill" href="#contact">Let’s talk</a>
+      <button class="toggle" aria-controls="links" aria-expanded="false">Menu</button>
     </div>
-  </nav>
-
-  <!-- Mobile Fullscreen Drawer Navigation -->
-  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <div class="mobile-menu-inner">
-      <div class="mobile-menu-header">
-        <span class="mobile-tag">NAVIGATION // 2025</span>
-        <button class="mobile-close" id="mobileCloseBtn" aria-label="Close navigation">&times;</button>
+  </header>
+  <main>
+    <section class="hero">
+      <canvas class="metal" aria-hidden="true"></canvas>
+      <div class="lead">
+        <h1>Independent designer<br>and web developer</h1>
+        <div class="actions">
+          <a class="pill light" href="#contact">Start a project</a>
+          <a class="pill" href="#works">View my work</a>
+        </div>
       </div>
-      <ul class="mobile-links">
-        <li><a href="#home" class="mobile-link" data-section="home"><span class="m-num">01</span>Home</a></li>
-        <li><a href="#about" class="mobile-link" data-section="about"><span class="m-num">02</span>About</a></li>
-        <li><a href="#services" class="mobile-link" data-section="services"><span class="m-num">03</span>Services</a></li>
-        <li><a href="#works" class="mobile-link" data-section="works"><span class="m-num">04</span>Selected Works</a></li>
-        <li><a href="#contact" class="mobile-link" data-section="contact"><span class="m-num">05</span>Contact</a></li>
-      </ul>
-      <div class="mobile-footer">
-        <button class="mobile-theme-btn" id="mobileThemeBtn" aria-label="Switch palette theme">
-          <span class="theme-color-dot" id="mobileThemeDot"></span>
-          <span>Switch Palette Atmosphere</span>
-        </button>
-        <a href="mailto:saikrishnam966@gmail.com" class="mobile-email">saikrishnam966@gmail.com</a>
-        <div class="mobile-status">Based in Nellore, India · Available Globally</div>
-      </div>
+      <p>I’m Winter, based in Nellore, India. I make websites for shops and independent creatives. I also edit films and write fiction.</p>
+      <button class="motion">Pause motion</button>
+    </section>
+    <div class="credits" aria-label="Selected projects">
+      <div><span class="abhi">ABHI</span></div><div><span class="inkwell">Inkwell Reveries</span></div><div><span class="rana">Rana Stores</span></div><div><span class="nandu">Nandini</span></div><div><span class="winter"><img src="assets/mark.svg" alt=""> WINTER</span></div>
     </div>
-  </div>
-
-  <!-- ── 1. HERO SECTION (CONCEPT 3: SPATIAL BENTO CONSOLE) ──── -->
-  <section class="section hero-section hero-bento-layout" id="home">
-    <div class="hero-inner bento-hero-left">
-      <!-- Live Telemetry Pill -->
-      <div class="hero-telemetry-badge reveal-item">
-        <span class="tele-dot"></span>
-        <span class="tele-txt">SYS.BENTO // 14.44°N 79.98°E // 120FPS GPU RUNTIME</span>
+    <section class="statement">
+      <canvas class="emblem" aria-hidden="true"></canvas>
+      <p>I often find the right pace for a page the same way I find it for a film. I cut a little, then watch it back.</p>
+    </section>
+    <a class="showcase" href="#works">
+      <img src="assets/blueprints-for-tomorrow.webp" alt="Inkwell Reveries">
+      <img src="assets/abhifurnituremall-detail.webp" alt="">
+      <img src="assets/nandini-portfolio-bay-detail.webp" alt="">
+      <img src="assets/ranastores.webp" alt="">
+      <span class="pill light">Selected work ↗</span>
+    </a>
+    <section id="services" class="split">
+      <h2>What I do</h2>
+      <div>
+        <details id="web" open><summary>Web design &amp; development</summary><p>I build portfolios, online shops and publishing sites. I start with the content, sketch the pages and write the code.</p></details>
+        <details id="ui"><summary>Interface design</summary><p>I map out tasks like finding a product or placing an order, then make a clickable prototype in Figma so we can try it together.</p></details>
+        <details id="film"><summary>Film editing</summary><p>I cut interviews, short films and trailers. I work through the footage, shape the first cut and finish the colour and titles.</p></details>
       </div>
-
-      <p class="hero-eyebrow reveal-item">Creative Director &amp; Technologist</p>
-      
-      <h1 class="hero-title reveal-item" id="heroTitle">
-        <span class="hero-line">WIN</span>
-        <span class="hero-line italic">TER<span class="hero-period" id="heroPeriod" title="Interactive System Core">.</span></span>
-      </h1>
-
-      <p class="bento-hero-desc reveal-item">
-        Bridging cinematic motion, design systems &amp; high-performance React architectures. Focused on craft, fluidity, and verified business conversion.
-      </p>
-
-      <!-- Recruiter & Visitor Action Dock -->
-      <div class="bento-action-dock reveal-item">
-        <a href="#works" class="hero-cta bento-cta-primary">
-          <span>Explore Works</span>
-          <span class="cta-arrow">↓</span>
-        </a>
-
-        <button class="bento-dossier-btn" id="dossierTriggerBtn" aria-label="Open Recruiter Quick Dossier">
-          <span class="dossier-bolt">⚡</span>
-          <span>Recruiter Dossier</span>
-          <span class="dossier-pill-tag">CV</span>
-        </button>
-
-        <!-- Live Equalizer Soundwave Ribbon -->
-        <div class="hero-frequency-ribbon bento-freq-pill" id="bentoFreqPill" title="System Kinetic Frequency">
-          <span class="freq-label">FREQ</span>
-          <span class="freq-bars" id="freqBars">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </span>
-          <span class="freq-val" id="freqVal">432Hz</span>
+    </section>
+    <section id="works" aria-label="Selected work">
+      <div class="stage">
+        <div class="track">
+          <div class="intro">
+            <h2>Selected work</h2>
+            <p>The furniture shop started with a question: will this bed fit in my room? For my own library, it was how to make a long chapter comfortable to read on a phone.</p>
+            <p>Here are four sites I’ve designed and built. You can switch between the homepage and a closer look inside each one.</p>
+            <a class="pill" href="https://github.com/Winter23879">More on GitHub ↗</a>
+          </div>
+          <article>
+            <div class="screen"><img src="assets/abhifurnituremall.webp" alt="Abhi Furniture Mall bedroom collection" loading="lazy"></div>
+            <h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture Mall ↗</a><small>Retail</small></h3>
+            <p>Shoppers can browse by room, try a layout in the room planner and order fabric swatches before visiting a showroom.</p>
+          </article>
+          <article>
+            <div class="screen"><img src="assets/blueprints-for-tomorrow.webp" alt="Inkwell Reveries library" loading="lazy"></div>
+            <h3><a href="https://blueprints-for-tomorrow.vercel.app">Inkwell Reveries ↗</a><small>Publishing</small></h3>
+            <p>I wanted somewhere to publish my fiction one chapter at a time. I built a small library with a night mode for late readers.</p>
+          </article>
+          <article>
+            <div class="screen"><img src="assets/ranastores.webp" alt="Rana Stores appliance catalogue" loading="lazy"></div>
+            <h3><a href="https://ranastores.vercel.app">Rana Stores ↗</a><small>Retail</small></h3>
+            <p>A home appliance shop in Nellore. I put delivery and installation details alongside the offers so shoppers can see what’s included.</p>
+          </article>
+          <article>
+            <div class="screen"><img src="assets/nandini-portfolio-bay.webp" alt="Nandini’s portfolio homepage" loading="lazy"></div>
+            <h3><a href="https://nandini-portfolio-bay.vercel.app">Nandini ↗</a><small>Portfolio</small></h3>
+            <p>A portfolio for a UI designer. Large type fills the opening screen, then moves aside as you scroll through her services and projects.</p>
+          </article>
         </div>
       </div>
-
-      <!-- Quick Trust Highlights Strip -->
-      <div class="bento-trust-strip reveal-item">
-        <span class="bts-item"><span class="bts-dot"></span> React 19 &amp; Next.js</span>
-        <span class="bts-sep">/</span>
-        <span class="bts-item"><span class="bts-dot"></span> 120FPS GSAP Motion</span>
-        <span class="bts-sep">/</span>
-        <span class="bts-item"><span class="bts-dot"></span> Design Systems</span>
+    </section>
+    <section class="interlude" aria-label="Disciplines">
+      <canvas aria-hidden="true"></canvas>
+      <div><a href="#web">Web design</a><a href="#web">Development</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="https://blueprints-for-tomorrow.vercel.app">Writing</a></div>
+    </section>
+    <section class="reviews">
+      <h2>Client feedback</h2>
+      <div class="quotes">
+        <figure><b>A</b><blockquote>“We kept getting the same question about sofa sizes. Now we can send customers straight to the room planner.”</blockquote><figcaption>Sample quote · Furniture shop</figcaption></figure>
+        <figure><b>N</b><blockquote>“I sent over a folder of screens and a rough idea of the order. Seeing the first two projects side by side made it much easier to choose what to keep.”</blockquote><figcaption>Sample quote · Designer</figcaption></figure>
+        <figure><b>R</b><blockquote>“We went through the shop on my phone and moved the delivery details up. It was a small change, but that’s what people ask us about first.”</blockquote><figcaption>Sample quote · Appliance shop</figcaption></figure>
       </div>
+      <div class="pager"><button aria-label="Previous quote">←</button><button aria-label="Next quote">→</button></div>
+    </section>
+    <section class="partner" id="partner">
+      <div><small>Ongoing work</small><h2>Need a hand<br>after launch?</h2>
+      <a class="pill light" href="mailto:saikrishnam966@gmail.com?subject=Monthly%20site%20updates">Discuss monthly updates</a></div>
+      <ul><li>New pages and product launches</li><li>Changes to copy and images</li><li>Small fixes and mobile checks</li><li>One point of contact</li></ul>
+    </section>
+    <section class="split" id="about">
+      <img loading="lazy" src="assets/winter.webp" alt="Portrait of Winter">
+      <div>
+        <h2>About me</h2>
+        <p>I’m Winter, an independent designer, developer and film editor based in Nellore, Andhra Pradesh.</p>
+        <p>I like being the person who sketches a page and the one who gets it working on a phone. It means I can change my mind about the layout as soon as I try it.</p>
+        <p>At the moment, I’m also writing <a href="https://blueprints-for-tomorrow.vercel.app">Cold Filter Coffee</a>, a story set between Chennai and Bengaluru.</p>
+      </div>
+    </section>
+    <section id="questions" class="split">
+      <div><h2>Before we start</h2><a class="pill" href="mailto:saikrishnam966@gmail.com">Ask me a question ↗</a></div>
+      <div>
+        <details><summary>What should I send you?</summary><p>A few lines about the project, who it’s for and when you need it. If you already have a site, include a link.</p></details>
+        <details><summary>Can you work with my designs?</summary><p>Yes. Send the Figma file and tell me which parts are settled and where you’d like a second opinion.</p></details>
+        <details><summary>How do you quote a project?</summary><p>For a site, I look at the pages and what each one needs to do. For an edit, I’ll ask how much footage you have and how long the finished piece should be.</p></details>
+        <details><summary>How soon can we launch?</summary><p>Tell me if you’re working towards an opening, a screening or a product release. I’ll work back from that date and flag anything we need to prepare first.</p></details>
+        <details><summary>Do I need all the copy ready?</summary><p>A rough draft is enough to start. A real product description or a paragraph from your bio helps me get the spacing right.</p></details>
+        <details><summary>Can we keep my current domain?</summary><p>Yes. We can preview the new site on a separate link and point your domain to it once you’ve checked the pages.</p></details>
+        <details><summary>Can I make changes myself?</summary><p>If you update prices or publish regularly, show me how you do that now. We can plan an editor around the parts you change most.</p></details>
+        <details><summary>What happens after launch?</summary><p>I can walk you through the files or stay involved for <a href="#partner">monthly updates</a>. We’ll decide what you need before I quote.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <canvas class="emblem" aria-hidden="true"></canvas>
+    <h2><a href="mailto:saikrishnam966@gmail.com">saikrishnam966@gmail.com ↗</a></h2>
+    <div class="directory">
+      <div><h3>Winter</h3><a href="#about">About me</a><a href="#works">Selected work</a><a href="#questions">FAQ</a></div>
+      <div><h3>Projects</h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture</a><a href="https://ranastores.vercel.app">Rana Stores</a><a href="https://nandini-portfolio-bay.vercel.app">Nandini</a></div>
+      <div><h3>Services</h3><a href="#web">Websites</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="#partner">Monthly support</a></div>
+      <div><h3>Writing</h3><a href="https://blueprints-for-tomorrow.vercel.app">Inkwell Reveries</a></div>
+      <div><h3>Contact</h3><a href="mailto:saikrishnam966@gmail.com">Email</a><a href="https://wa.me/917997973038">WhatsApp ↗</a><a href="https://github.com/Winter23879">GitHub ↗</a></div>
     </div>
-
-    <!-- ── SPATIAL BENTO CONSOLE GRID (RIGHT SIDE) ───────────── -->
-    <div class="bento-console-grid reveal-item" id="bentoConsoleGrid">
-      
-      <!-- Bento Card 1: Interactive Showreel & Soundwave Deck (Spans 2 columns) -->
-      <div class="bento-card bento-card-reel" id="bentoReelCard" data-cursor="PLAY">
-        <div class="bento-reel-media">
-          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=500&fit=crop&q=80" alt="Winter Cinematic Showreel" class="bento-reel-img" id="bentoReelImg">
-          <div class="bento-reel-gradient"></div>
-        </div>
-
-        <div class="bento-reel-hud">
-          <div class="br-header">
-            <span class="br-live-tag"><span class="br-rec-dot"></span> CINEMATIC SHOWREEL 4K</span>
-            <div class="br-controls">
-              <button class="br-play-btn" id="bentoPlayBtn" aria-label="Toggle Showreel">
-                <span class="play-icon" id="bentoPlayIcon">▶</span>
-                <span class="play-text" id="bentoPlayText">PLAY REEL</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="br-footer">
-            <div class="br-meta">
-              <span class="br-title">Winter Motion Showreel 2025</span>
-              <span class="br-specs">120 FPS // 4K PRORES // COLOR GRADE</span>
-            </div>
-
-            <!-- Dynamic audio visualizer bars -->
-            <div class="br-wave-box" id="bentoWaveBox" title="Audio Spectrum Visualizer">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Corner Reticles for High-Tech feel -->
-        <span class="bento-corner tl"></span>
-        <span class="bento-corner tr"></span>
-        <span class="bento-corner bl"></span>
-        <span class="bento-corner br"></span>
-      </div>
-
-      <!-- Bento Card 2: Verified Impact Matrix & Telemetry -->
-      <div class="bento-card bento-card-metrics" id="bentoMetricsCard">
-        <div class="bento-card-label">
-          <span class="bcl-icon">✦</span>
-          <span>VERIFIED IMPACT MATRIX</span>
-        </div>
-        
-        <div class="bento-metrics-grid">
-          <div class="b-metric-item">
-            <div class="bmi-value"><span class="counter-num" data-target="24">24</span><span class="bmi-plus">+</span></div>
-            <div class="bmi-label">Projects Shipped</div>
-          </div>
-          <div class="b-metric-item">
-            <div class="bmi-value"><span class="counter-num" data-target="99.8">99.8</span><span class="bmi-unit">%</span></div>
-            <div class="bmi-label">Lighthouse Score</div>
-          </div>
-          <div class="b-metric-item">
-            <div class="bmi-value"><span class="counter-num" data-target="3">3</span><span class="bmi-plus">+</span></div>
-            <div class="bmi-label">Years Directed</div>
-          </div>
-          <div class="b-metric-item">
-            <div class="bmi-value"><span class="counter-num" data-target="120">120</span><span class="bmi-unit">FPS</span></div>
-            <div class="bmi-label">Motion Target</div>
-          </div>
-        </div>
-
-        <div class="bento-metrics-footer">
-          <span class="bmf-indicator">● ALL SYSTEMS NOMINAL</span>
-          <span class="bmf-tech">100% RESPONSIVE</span>
-        </div>
-
-        <span class="bento-corner tl"></span>
-        <span class="bento-corner tr"></span>
-        <span class="bento-corner bl"></span>
-        <span class="bento-corner br"></span>
-      </div>
-
-      <!-- Bento Card 3: Real-Time World Clock & Availability Beacon -->
-      <div class="bento-card bento-card-status" id="bentoStatusCard">
-        <div class="bento-card-label">
-          <span class="bcl-icon">●</span>
-          <span>LOCATION &amp; AVAILABILITY</span>
-        </div>
-
-        <div class="bento-status-main">
-          <div class="bento-time-row">
-            <span class="bento-clock" id="bentoClock">17:25:00</span>
-            <span class="bento-tz">IST · UTC+5:30</span>
-          </div>
-          <div class="bento-location">
-            <span class="loc-pin">📍</span> Nellore, India <span class="loc-sub">(Remote Worldwide)</span>
-          </div>
-          <div class="bento-avail-pill">
-            <span class="avail-dot"></span>
-            <span class="avail-txt">READY FOR WORK // Q1 2025</span>
-          </div>
-        </div>
-
-        <div class="bento-quick-contacts">
-          <button class="bqc-btn" id="bentoCopyEmailBtn" title="Click to copy email address">
-            <span>Copy Email</span>
-            <span class="bqc-icon">📋</span>
-          </button>
-          <a href="https://wa.me/917997973038?text=Hi%20Winter,%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project" target="_blank" rel="noopener noreferrer" class="bqc-btn whatsapp" title="Chat on WhatsApp">
-            <span>WhatsApp</span>
-            <span class="bqc-icon">↗</span>
-          </a>
-        </div>
-
-        <span class="bento-corner tl"></span>
-        <span class="bento-corner tr"></span>
-        <span class="bento-corner bl"></span>
-        <span class="bento-corner br"></span>
-      </div>
-
-      <!-- Bento Card 4: Production Tech Stack Radar (Spans 2 columns) -->
-      <div class="bento-card bento-card-stack" id="bentoStackCard">
-        <div class="bento-card-label">
-          <span class="bcl-icon">⚡</span>
-          <span>CORE TECH ARSENAL // INTERACTIVE RADAR</span>
-          <span class="bento-hud-tip" id="stackHudTip">hover stack tag to inspect</span>
-        </div>
-
-        <div class="bento-tags-row" id="bentoTagsRow">
-          <button class="bento-tag active" data-desc="React 19 Server Components, Actions & modern concurrent hooks">React 19</button>
-          <button class="bento-tag" data-desc="Next.js 15 App Router, SSR, Turbopack & edge optimization">Next.js 15</button>
-          <button class="bento-tag" data-desc="GSAP 3, ScrollTrigger & Lenis 120FPS GPU hardware accelerated motion">GSAP Motion</button>
-          <button class="bento-tag" data-desc="TypeScript strict types, clean modular architecture & scalability">TypeScript</button>
-          <button class="bento-tag" data-desc="Tailwind CSS v4 & custom design tokens for luxury aesthetics">Tailwind v4</button>
-          <button class="bento-tag" data-desc="Figma tokens, design systems, autolayout & pixel-perfect specs">Figma UI</button>
-          <button class="bento-tag" data-desc="Node.js & Express RESTful APIs, Mongoose, WebSockets">Node.js</button>
-          <button class="bento-tag" data-desc="Cinematic 4K color grading, DaVinci Resolve & narrative storytelling">DaVinci Video</button>
-        </div>
-
-        <div class="bento-hud-banner" id="bentoHudBanner">
-          <span class="bhb-prefix">SPEC:</span>
-          <span class="bhb-text" id="bentoHudText">React 19 Server Components, Actions & modern concurrent hooks</span>
-        </div>
-
-        <span class="bento-corner tl"></span>
-        <span class="bento-corner tr"></span>
-        <span class="bento-corner bl"></span>
-        <span class="bento-corner br"></span>
-      </div>
-
-    </div>
-
-    <!-- Scroll & Index Indicators -->
-    <div class="hero-scroll reveal-item">
-      <div class="scroll-bar"></div>
-      <span>SCROLL</span>
-    </div>
-    <div class="hero-index">01 / 05</div>
-    <div class="section-number-bg" aria-hidden="true">01</div>
-  </section>
-
-  <!-- ── RECRUITER QUICK DOSSIER MODAL ───────────────────────── -->
-  <div class="dossier-modal-overlay" id="dossierModalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
-    <div class="dossier-modal-panel">
-      <div class="dossier-header">
-        <div class="dh-status">
-          <span class="dh-dot"></span>
-          <span class="dh-label">CANDIDATE DOSSIER // VERIFIED PROFILE</span>
-        </div>
-        <button class="dossier-close-btn" id="dossierCloseBtn" aria-label="Close Dossier">✕</button>
-      </div>
-
-      <div class="dossier-body">
-        <div class="dossier-profile-card">
-          <div class="dpc-avatar">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&q=80" alt="Winter Portrait">
-          </div>
-          <div class="dpc-info">
-            <h3 id="dossierTitle" class="dpc-name">Winter</h3>
-            <p class="dpc-role">Creative Director &amp; Senior Creative Technologist</p>
-            <div class="dpc-badges">
-              <span class="dpc-badge">3+ Years Exp</span>
-              <span class="dpc-badge">120 FPS Motion</span>
-              <span class="dpc-badge">Full-Stack React</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="dossier-grid">
-          <div class="dg-block">
-            <span class="dgb-title">AVAILABILITY</span>
-            <p class="dgb-val text-green">Immediate (Full-Time or Select Contracts)</p>
-          </div>
-          <div class="dg-block">
-            <span class="dgb-title">LOCATION / TIMEZONE</span>
-            <p class="dgb-val">Nellore, India (UTC+5:30) · Global Remote</p>
-          </div>
-          <div class="dg-block">
-            <span class="dgb-title">CORE DISCIPLINES</span>
-            <p class="dgb-val">Creative Direction · React/Next.js · GSAP Motion · UI Systems</p>
-          </div>
-          <div class="dg-block">
-            <span class="dgb-title">NOTICE PERIOD</span>
-            <p class="dgb-val">0 Days (Ready to deploy)</p>
-          </div>
-        </div>
-
-        <div class="dossier-actions">
-          <a href="./assets/Winter_CV.pdf" download="Winter_Resume_2025.pdf" class="dossier-btn primary" id="dossierDownloadBtn">
-            <span>📄 Download Official CV / Resume</span>
-            <span class="btn-arr">↓</span>
-          </a>
-          <div class="dossier-contact-row">
-            <a href="mailto:saikrishnam966@gmail.com?subject=Opportunity%20Discussion%20-%20Winter%20Portfolio" class="dossier-btn outline">
-              <span>✉ Email Directly</span>
-            </a>
-            <a href="https://wa.me/917997973038?text=Hi%20Winter,%20I%20reviewed%20your%20dossier%20and%20would%20love%20to%20connect" target="_blank" rel="noopener noreferrer" class="dossier-btn whatsapp">
-              <span>💬 WhatsApp Intro</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 2. ABOUT SECTION ───────────────────────────────────── -->
-  <section class="section about-section" id="about">
-    <div class="about-inner">
-      <div class="section-tag reveal-item">02 — About</div>
-      
-      <blockquote class="about-quote reveal-item">
-        "I craft digital experiences that live at the intersection of <em>art</em> &amp; <em>technology</em>."
-      </blockquote>
-      
-      <div class="about-grid">
-        <!-- Cyber-Editorial Portrait Frame with Live HUD & Scanner -->
-        <div class="about-img-wrap reveal-item" id="aboutImgWrap" data-cursor="WINTER">
-          <div class="about-img-frame" id="aboutImgFrame">
-            <div class="about-img-glow" aria-hidden="true"></div>
-            
-            <img src="assets/Me.png" alt="Winter" class="about-img" loading="lazy">
-            
-            <div class="about-img-overlay"></div>
-            <div class="about-scanner"></div>
-            
-            <!-- Futuristic Corner Brackets -->
-            <div class="frame-corner top-left"></div>
-            <div class="frame-corner top-right"></div>
-            <div class="frame-corner bottom-left"></div>
-            <div class="frame-corner bottom-right"></div>
-
-            <!-- Telemetry HUD Lines -->
-            <div class="hud-top-bar">
-              <span class="hud-item"><span class="hud-dot"></span>SYS.ONLINE</span>
-              <span class="hud-item">ID: #WNTR-001</span>
-            </div>
-            <div class="hud-bottom-bar">
-              <span class="hud-item">LOC: 14.44°N 79.98°E</span>
-              <span class="hud-item">REC: 60FPS</span>
-            </div>
-          </div>
-
-          <!-- Glassmorphic Founder Badge -->
-          <div class="about-img-badge">
-            <div class="badge-role">FOUNDER &amp; CREATIVE DIRECTOR</div>
-            <div class="badge-sub">WINTER STUDIO · EST. 2022</div>
-          </div>
-        </div>
-
-        <!-- Narrative & Capabilities -->
-        <div class="about-body">
-          <p class="reveal-item">
-            I'm a multidisciplinary creative based in <em>Nellore, Andhra Pradesh</em> — a rare hybrid of designer, developer, and visual storyteller. I work at the intersection of motion, code, and user experience to create work that doesn't just look good — it <em>feels</em> right.
-          </p>
-          <p class="reveal-item">
-            With expertise spanning video production, interface design, and front-end engineering, I bring a holistic perspective to every project. Every pixel has purpose. Every frame tells a story.
-          </p>
-          
-          <div class="about-skills reveal-item">
-            <span class="skill">After Effects</span>
-            <span class="skill">Premiere Pro</span>
-            <span class="skill">Figma</span>
-            <span class="skill">React</span>
-            <span class="skill">GSAP</span>
-            <span class="skill">HTML / CSS / JS</span>
-            <span class="skill">Photoshop</span>
-            <span class="skill">Illustrator</span>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="section-number-bg" aria-hidden="true">02</div>
-  </section>
-
-  <!-- ── 3. SERVICES SECTION ────────────────────────────────── -->
-  <section class="section services-section" id="services">
-    <div class="services-inner">
-      <div class="section-tag reveal-item">03 — Services</div>
-      <h2 class="services-heading reveal-item">WHAT I<br>CREATE.</h2>
-      
-      <div class="services-grid">
-        <div class="service-card reveal-item" data-cursor="VIEW">
-          <span class="service-num">01</span>
-          <div class="service-content">
-            <h3>Video Production<br>&amp; Editing</h3>
-            <p>Cinematic storytelling through expert color grading, motion graphics, and precision editing. From initial concept to final render.</p>
-            <ul>
-              <li>Motion Graphics &amp; Title Design</li>
-              <li>Cinematic Color Grading (DaVinci/Premiere)</li>
-              <li>Documentary &amp; Commercial Brand Films</li>
-              <li>Social Media Video Content Systems</li>
-            </ul>
-          </div>
-          <span class="service-arr">↗</span>
-        </div>
-
-        <div class="service-card reveal-item" data-cursor="VIEW">
-          <span class="service-num">02</span>
-          <div class="service-content">
-            <h3>UI/UX<br>Design</h3>
-            <p>Human-centered design systems built with architectural intention. Wireframes, high-fidelity prototypes, and polished interfaces that convert.</p>
-            <ul>
-              <li>User Research &amp; Product Discovery</li>
-              <li>Interactive Wireframing &amp; Prototyping</li>
-              <li>Design Tokens &amp; Scalable Systems</li>
-              <li>Mobile &amp; Web SaaS UI Design</li>
-            </ul>
-          </div>
-          <span class="service-arr">↗</span>
-        </div>
-
-        <div class="service-card reveal-item" data-cursor="VIEW">
-          <span class="service-num">03</span>
-          <div class="service-content">
-            <h3>Web Design<br>&amp; Development</h3>
-            <p>Websites that merge aesthetic precision with technical excellence. Silky smooth animations, ultra-low latency, and modern responsiveness.</p>
-            <ul>
-              <li>Custom Modern Websites</li>
-              <li>High-Impact Portfolio &amp; Landing Pages</li>
-              <li>GSAP &amp; Lenis 120FPS Kinetic Animation</li>
-              <li>React, Next.js &amp; Frontend Architecture</li>
-            </ul>
-          </div>
-          <span class="service-arr">↗</span>
-        </div>
-      </div>
-    </div>
-    <div class="section-number-bg" aria-hidden="true">03</div>
-  </section>
-
-  <!-- ── 4. TECH MARQUEE RIBBON ─────────────────────────────── -->
-  <div class="marquee-strip" aria-label="Technologies and Tooling">
-    <div class="marquee-track">
-      <div class="marquee-content">
-        <span>GSAP</span><span class="mdot">✦</span>
-        <span>REACT JS</span><span class="mdot">✦</span>
-        <span>NODE JS</span><span class="mdot">✦</span>
-        <span>NEXT.JS</span><span class="mdot">✦</span>
-        <span>TAILWIND CSS</span><span class="mdot">✦</span>
-        <span>ADOBE PHOTOSHOP</span><span class="mdot">✦</span>
-        <span>PREMIERE PRO</span><span class="mdot">✦</span>
-        <span>AFTER EFFECTS</span><span class="mdot">✦</span>
-        <span>FIGMA</span><span class="mdot">✦</span>
-        <span>SQL</span><span class="mdot">✦</span>
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span>GSAP</span><span class="mdot">✦</span>
-        <span>REACT JS</span><span class="mdot">✦</span>
-        <span>NODE JS</span><span class="mdot">✦</span>
-        <span>NEXT.JS</span><span class="mdot">✦</span>
-        <span>TAILWIND CSS</span><span class="mdot">✦</span>
-        <span>ADOBE PHOTOSHOP</span><span class="mdot">✦</span>
-        <span>PREMIERE PRO</span><span class="mdot">✦</span>
-        <span>AFTER EFFECTS</span><span class="mdot">✦</span>
-        <span>FIGMA</span><span class="mdot">✦</span>
-        <span>SQL</span><span class="mdot">✦</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 5. SELECTED WORKS SECTION (INTERACTIVE SUITE) ──────── -->
-  <section class="section works-section" id="works">
-    <div class="works-inner">
-      <div class="works-header-row">
-        <div>
-          <div class="section-tag reveal-item">04 — Selected Works</div>
-          <h2 class="works-heading reveal-item">FEATURED<br>CREATIONS<span class="wh-count" id="worksCount">.06</span></h2>
-        </div>
-
-        <!-- Controls: Category Filters + View Mode Switcher -->
-        <div class="works-controls reveal-item">
-          <!-- Filter Pills -->
-          <div class="works-filter-bar" id="worksFilterBar" role="tablist" aria-label="Filter works by discipline">
-            <button class="w-filter-btn active" data-filter="all" role="tab" aria-selected="true">
-              <span>All Work</span>
-              <span class="wfb-count">06</span>
-            </button>
-            <button class="w-filter-btn" data-filter="web" role="tab" aria-selected="false">
-              <span>Web &amp; Dev</span>
-              <span class="wfb-count">03</span>
-            </button>
-            <button class="w-filter-btn" data-filter="uiux" role="tab" aria-selected="false">
-              <span>UI/UX Systems</span>
-              <span class="wfb-count">02</span>
-            </button>
-            <button class="w-filter-btn" data-filter="video" role="tab" aria-selected="false">
-              <span>Video &amp; Motion</span>
-              <span class="wfb-count">02</span>
-            </button>
-          </div>
-
-          <!-- Dual View Switcher (Showcase Grid vs Spec Archive) -->
-          <div class="works-view-switch" id="worksViewSwitch">
-            <button class="w-view-btn active" data-view="grid" title="Showcase Grid View" aria-label="Showcase Grid View">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 1h6v6H1zm8 0h6v6H9zm-8 8h6v6H1zm8 0h6v6H9z"/></svg>
-              <span>GRID</span>
-            </button>
-            <button class="w-view-btn" data-view="list" title="Spec Sheet Archive View" aria-label="Spec Sheet Archive View">
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.5h14v2H1zm0 4.5h14v2H1zm0 4.5h14v2H1z"/></svg>
-              <span>SPECS</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── VIEW 1: INTERACTIVE SHOWCASE GRID ───────────────── -->
-      <div class="works-showcase-grid" id="worksShowcaseGrid">
-        
-        <!-- Project 1: Flagship Abhi Furniture Mall (Full Span / Hero Card) -->
-        <div class="w-card w-card-flagship reveal-item" data-category="web" data-project-id="abhi-furniture" data-cursor="VIEW">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1100&h=650&fit=crop&q=80" alt="Abhi Furniture Mall" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status"><span class="wcb-dot"></span> PRODUCTION DEPLOYED</span>
-              <span class="wc-badge-cat">E-Commerce &amp; 3D Studio</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">✦</span>
-              <span>Inspect Case Study</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2025 // FLAGSHIP BUILD</span>
-              <span class="wc-impact">99.4% LIGHTHOUSE · +180% ENGAGEMENT</span>
-            </div>
-            
-            <h3 class="wc-title">Abhi Furniture Mall — Luxury E-Commerce &amp; Spatial Studio</h3>
-            
-            <p class="wc-desc">
-              High-converting luxury furniture flagship featuring an interactive 2D spatial room planner, swatch kit dispatch, and instant administrative inventory controls.
-            </p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">React 19</span>
-              <span class="wc-tag">TypeScript</span>
-              <span class="wc-tag">Tailwind v4</span>
-              <span class="wc-tag">Motion</span>
-              <span class="wc-tag">Express &amp; Gemini AI</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="abhi-furniture">
-                <span>View Architecture &amp; Spec</span>
-                <span class="wca-arr">→</span>
-              </button>
-              <a href="http://localhost:3000" target="_blank" rel="noopener noreferrer" class="wc-action-btn outline">
-                <span>Launch Storefront ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-        <!-- Project 2: Winter Cinematic Showreel 2025 -->
-        <div class="w-card reveal-item" data-category="video" data-project-id="winter-showreel" data-cursor="PLAY">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&h=520&fit=crop&q=80" alt="Winter Motion Reel" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status green"><span class="wcb-dot"></span> 120 FPS MASTER</span>
-              <span class="wc-badge-cat">Video Production</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">▶</span>
-              <span>Watch Breakdown</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2025 // MOTION</span>
-              <span class="wc-impact">CINEMA 4K PRORES</span>
-            </div>
-            
-            <h3 class="wc-title">Winter Motion Showreel 2025</h3>
-            <p class="wc-desc">Cinematic brand storytelling with custom sound design, narrative montage, and high-dynamic DaVinci Resolve color grading.</p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">DaVinci Resolve</span>
-              <span class="wc-tag">4K ProRes</span>
-              <span class="wc-tag">Sound Design</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="winter-showreel">
-                <span>Watch Breakdown</span>
-                <span class="wca-arr">→</span>
-              </button>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-        <!-- Project 3: Nandini Dev Portfolio -->
-        <div class="w-card reveal-item" data-category="web" data-project-id="nandini-portfolio" data-cursor="VIEW">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=520&fit=crop&q=80" alt="Nandini Dev Portfolio" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status"><span class="wcb-dot"></span> LIVE ON VERCEL</span>
-              <span class="wc-badge-cat">Creative Engineering</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">↗</span>
-              <span>View Case Study</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2024 // PORTFOLIO</span>
-              <span class="wc-impact">100/100 PERF SCORE</span>
-            </div>
-            
-            <h3 class="wc-title">Nandini — Developer Experience Portfolio</h3>
-            <p class="wc-desc">Editorial dark-mode portfolio built with butter-smooth kinetic typography, Lenis virtual scrolling, and custom interactive shaders.</p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">React</span>
-              <span class="wc-tag">GSAP 3</span>
-              <span class="wc-tag">Lenis Scroll</span>
-              <span class="wc-tag">Tailwind</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="nandini-portfolio">
-                <span>Inspect Spec</span>
-                <span class="wca-arr">→</span>
-              </button>
-              <a href="https://nandini-portfolio-bay.vercel.app/" target="_blank" rel="noopener noreferrer" class="wc-action-btn outline">
-                <span>Live Site ↗</span>
-              </a>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-        <!-- Project 4: Lumina Design System -->
-        <div class="w-card reveal-item" data-category="uiux" data-project-id="lumina-system" data-cursor="VIEW">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=520&fit=crop&q=80" alt="Lumina Design System" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status"><span class="wcb-dot"></span> DESIGN SYSTEM</span>
-              <span class="wc-badge-cat">UI/UX Architecture</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">✦</span>
-              <span>Inspect Tokens</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2024 // DESIGN TOKENS</span>
-              <span class="wc-impact">40+ COMPONENTS · WCAG AAA</span>
-            </div>
-            
-            <h3 class="wc-title">Lumina — Modular Design Tokens System</h3>
-            <p class="wc-desc">Scalable design tokens and component specs built in Figma with auto-layout variables, dark-mode parity, and React component mapping.</p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">Figma Tokens</span>
-              <span class="wc-tag">Design Systems</span>
-              <span class="wc-tag">React UI</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="lumina-system">
-                <span>Inspect System</span>
-                <span class="wca-arr">→</span>
-              </button>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-        <!-- Project 5: FinVault Neobank Interface -->
-        <div class="w-card reveal-item" data-category="uiux" data-project-id="finvault-app" data-cursor="VIEW">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1512941937938-a272e52dc9af?w=800&h=520&fit=crop&q=80" alt="FinVault App" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status"><span class="wcb-dot"></span> FINTECH UX</span>
-              <span class="wc-badge-cat">Mobile Product Design</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">✦</span>
-              <span>Inspect Flow</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2024 // MOBILE PRODUCT</span>
-              <span class="wc-impact">+34% ONBOARDING CONVERSION</span>
-            </div>
-            
-            <h3 class="wc-title">FinVault — Next-Gen Biometric Neobank</h3>
-            <p class="wc-desc">Futuristic fintech mobile experience with dark liquidity visual hierarchy, biometric onboarding, and instant cryptographic transactions.</p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">Mobile UX</span>
-              <span class="wc-tag">Protopie</span>
-              <span class="wc-tag">Fintech</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="finvault-app">
-                <span>View Product Study</span>
-                <span class="wca-arr">→</span>
-              </button>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-        <!-- Project 6: Chroma Horizon Sci-Fi Film -->
-        <div class="w-card reveal-item" data-category="video" data-project-id="chroma-horizon" data-cursor="PLAY">
-          <div class="wc-visual-wrap">
-            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&h=520&fit=crop&q=80" alt="Chroma Horizon Film" class="wc-img" loading="lazy">
-            <div class="wc-gradient-overlay"></div>
-            
-            <div class="wc-top-badges">
-              <span class="wc-badge-status green"><span class="wcb-dot"></span> FESTIVAL SELECTION</span>
-              <span class="wc-badge-cat">Cinematic Direction</span>
-            </div>
-
-            <div class="wc-hover-prompt">
-              <span class="wch-icon">▶</span>
-              <span>Watch Teaser</span>
-            </div>
-          </div>
-
-          <div class="wc-content">
-            <div class="wc-meta-row">
-              <span class="wc-year">2024 // CINEMA SHORT</span>
-              <span class="wc-impact">21:9 ANAMORPHIC GRADE</span>
-            </div>
-            
-            <h3 class="wc-title">Chroma Horizon — Cyberpunk Indie Teaser</h3>
-            <p class="wc-desc">High-contrast neo-noir narrative short exploring synthetic consciousness through moody practical neon lighting and volumetric color grades.</p>
-
-            <div class="wc-tags-row">
-              <span class="wc-tag">Premiere Pro</span>
-              <span class="wc-tag">DaVinci Color</span>
-              <span class="wc-tag">Anamorphic</span>
-            </div>
-
-            <div class="wc-actions">
-              <button class="wc-action-btn primary open-case-study" data-project-id="chroma-horizon">
-                <span>Watch Teaser &amp; Spec</span>
-                <span class="wca-arr">→</span>
-              </button>
-            </div>
-          </div>
-
-          <span class="bento-corner tl"></span>
-          <span class="bento-corner tr"></span>
-          <span class="bento-corner bl"></span>
-          <span class="bento-corner br"></span>
-        </div>
-
-      </div>
-
-      <!-- ── VIEW 2: INTERACTIVE SPEC SHEET ARCHIVE (LIST VIEW) ─ -->
-      <div class="works-spec-archive" id="worksSpecArchive" style="display: none;">
-        <div class="w-table-header">
-          <span class="wth-col col-idx">INDEX</span>
-          <span class="wth-col col-title">PROJECT &amp; SCOPE</span>
-          <span class="wth-col col-cat">DISCIPLINE</span>
-          <span class="wth-col col-stack">CORE STACK</span>
-          <span class="wth-col col-metrics">VERIFIED IMPACT</span>
-          <span class="wth-col col-action">ACTION</span>
-        </div>
-
-        <div class="w-table-body" id="worksTableBody">
-          <!-- Table Rows populated/managed dynamically or statically -->
-          <div class="w-table-row open-case-study" data-category="web" data-project-id="abhi-furniture" role="button" tabindex="0">
-            <span class="wtr-idx">01</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">Abhi Furniture Mall</span>
-              <span class="wtr-sub">Luxury E-Commerce &amp; 3D Spatial Studio</span>
-            </div>
-            <span class="wtr-cat">Web &amp; Dev</span>
-            <div class="wtr-stack-pills">
-              <span>React 19</span><span>Tailwind v4</span><span>Motion</span>
-            </div>
-            <span class="wtr-metrics text-green">99.4% Lighthouse · +180% Engagement</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-
-          <div class="w-table-row open-case-study" data-category="video" data-project-id="winter-showreel" role="button" tabindex="0">
-            <span class="wtr-idx">02</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">Winter Cinematic Showreel</span>
-              <span class="wtr-sub">Commercial Motion &amp; Color Grade</span>
-            </div>
-            <span class="wtr-cat">Video &amp; Motion</span>
-            <div class="wtr-stack-pills">
-              <span>DaVinci Resolve</span><span>ProRes 4K</span>
-            </div>
-            <span class="wtr-metrics">120 FPS Master · Cinema 4K</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-
-          <div class="w-table-row open-case-study" data-category="web" data-project-id="nandini-portfolio" role="button" tabindex="0">
-            <span class="wtr-idx">03</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">Nandini Developer Portfolio</span>
-              <span class="wtr-sub">Interactive Motion Engineering</span>
-            </div>
-            <span class="wtr-cat">Web &amp; Dev</span>
-            <div class="wtr-stack-pills">
-              <span>React</span><span>GSAP 3</span><span>Lenis</span>
-            </div>
-            <span class="wtr-metrics text-green">100/100 Perf Score · 120 FPS</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-
-          <div class="w-table-row open-case-study" data-category="uiux" data-project-id="lumina-system" role="button" tabindex="0">
-            <span class="wtr-idx">04</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">Lumina Design System</span>
-              <span class="wtr-sub">Modular Tokens Architecture</span>
-            </div>
-            <span class="wtr-cat">UI/UX Systems</span>
-            <div class="wtr-stack-pills">
-              <span>Figma</span><span>Design Tokens</span>
-            </div>
-            <span class="wtr-metrics">40+ Components · WCAG AAA</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-
-          <div class="w-table-row open-case-study" data-category="uiux" data-project-id="finvault-app" role="button" tabindex="0">
-            <span class="wtr-idx">05</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">FinVault Neobank Interface</span>
-              <span class="wtr-sub">Biometric Mobile Banking</span>
-            </div>
-            <span class="wtr-cat">UI/UX Systems</span>
-            <div class="wtr-stack-pills">
-              <span>Mobile UX</span><span>Protopie</span>
-            </div>
-            <span class="wtr-metrics text-green">+34% Onboarding Conversion</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-
-          <div class="w-table-row open-case-study" data-category="video" data-project-id="chroma-horizon" role="button" tabindex="0">
-            <span class="wtr-idx">06</span>
-            <div class="wtr-title-group">
-              <span class="wtr-name">Chroma Horizon</span>
-              <span class="wtr-sub">Cyberpunk Narrative Film Teaser</span>
-            </div>
-            <span class="wtr-cat">Video &amp; Motion</span>
-            <div class="wtr-stack-pills">
-              <span>Premiere Pro</span><span>DaVinci</span>
-            </div>
-            <span class="wtr-metrics">Official Festival Selection</span>
-            <span class="wtr-arr">Inspect Spec →</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-    <div class="section-number-bg" aria-hidden="true">04</div>
-  </section>
-
-  <!-- ── PROJECT CASE STUDY HUD MODAL ───────────────────────── -->
-  <div class="case-study-overlay" id="caseStudyOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="csModalTitle">
-    <div class="case-study-panel" id="caseStudyPanel">
-      <div class="csp-header">
-        <div class="csp-meta-badge">
-          <span class="csp-dot"></span>
-          <span class="csp-cat" id="csModalCat">WEB DEVELOPMENT // E-COMMERCE</span>
-        </div>
-        <button class="csp-close-btn" id="csModalCloseBtn" aria-label="Close Case Study">✕</button>
-      </div>
-
-      <div class="csp-body">
-        <div class="csp-media-wrap">
-          <img src="" alt="Project Visual Preview" id="csModalImg" class="csp-img">
-          <div class="csp-media-hud">
-            <span class="cmh-pill" id="csModalStatus">● PRODUCTION DEPLOYED</span>
-            <span class="cmh-pill" id="csModalYear">2025</span>
-          </div>
-        </div>
-
-        <div class="csp-content-grid">
-          <div class="csp-main-info">
-            <h3 class="csp-title" id="csModalTitle">Project Title</h3>
-            <p class="csp-desc" id="csModalDesc">Project detailed narrative description...</p>
-            
-            <div class="csp-section-title">THE ARCHITECTURAL SOLUTION</div>
-            <p class="csp-solution" id="csModalSolution">Solution breakdown...</p>
-          </div>
-
-          <div class="csp-sidebar-specs">
-            <div class="cs-spec-box">
-              <span class="css-label">TECH ARSENAL</span>
-              <div class="css-tags" id="csModalTags">
-                <!-- Injected Tags -->
-              </div>
-            </div>
-
-            <div class="cs-spec-box">
-              <span class="css-label">VERIFIED DELIVERABLES</span>
-              <ul class="css-list" id="csModalDeliverables">
-                <!-- Injected Deliverables -->
-              </ul>
-            </div>
-
-            <div class="cs-spec-box highlight">
-              <span class="css-label">KEY PERFORMANCE METRIC</span>
-              <div class="css-metric-val" id="csModalMetric">99.4% Lighthouse Score</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="csp-footer-actions">
-          <a href="#" target="_blank" rel="noopener noreferrer" class="csp-action-btn primary" id="csModalLiveBtn">
-            <span>Launch Live Project</span>
-            <span class="arr">↗</span>
-          </a>
-          <a href="#contact" class="csp-action-btn outline" id="csModalInquireBtn">
-            <span>Inquire About Similar Architecture</span>
-            <span class="arr">↓</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ── 6. CONTACT SECTION ─────────────────────────────────── -->
-  <section class="section contact-section" id="contact">
-    <div class="contact-inner">
-      <div class="section-tag reveal-item">05 — Contact</div>
-      <h2 class="contact-heading reveal-item">LET'S<br>WORK<br>TOGETHER.</h2>
-      
-      <div class="contact-body">
-        <div class="contact-info reveal-item">
-          <p class="avail"><span class="avail-dot"></span>Available for new projects</p>
-          <a href="mailto:saikrishnam966@gmail.com" class="contact-email">saikrishnam966@gmail.com</a>
-          
-          <div class="contact-socials">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="soc-link">Instagram ↗</a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="soc-link">LinkedIn ↗</a>
-            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="soc-link">Dribbble ↗</a>
-            <a href="https://github.com/Winter23879" target="_blank" rel="noopener noreferrer" class="soc-link">GitHub ↗</a>
-          </div>
-        </div>
-
-        <form class="contact-form reveal-item" id="contactForm" novalidate>
-          <div class="field-group">
-            <input type="text" id="fname" name="name" placeholder=" " required autocomplete="off">
-            <label for="fname">Your Name</label>
-            <span class="field-line"></span>
-          </div>
-          
-          <div class="field-group">
-            <input type="email" id="femail" name="email" placeholder=" " required autocomplete="off">
-            <label for="femail">Email Address</label>
-            <span class="field-line"></span>
-          </div>
-          
-          <div class="field-group">
-            <textarea id="fmsg" name="message" placeholder=" " required rows="4"></textarea>
-            <label for="fmsg">Tell me about your project</label>
-            <span class="field-line"></span>
-          </div>
-          
-          <button type="submit" class="form-btn" id="formBtn">
-            <span>Send Message</span>
-            <span class="btn-arr">→</span>
-          </button>
-        </form>
-      </div>
-    </div>
-
-    <footer class="footer">
-      <span>© <span id="currentYear">2025</span> Winter. All rights reserved.</span>
-      <span>Designed &amp; Built with obsession.</span>
-    </footer>
-    <div class="section-number-bg" aria-hidden="true">05</div>
-  </section>
-
-  <!-- GSAP & Lenis CDN Scripts -->
-  <script defer src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script defer src="js/main.js"></script>
+    <svg class="wordmark" viewBox="0 0 1000 160" aria-hidden="true"><text x="-10" y="150" textLength="1020" lengthAdjust="spacingAndGlyphs">WINTER</text></svg>
+    <div class="base"><span>© <time></time> Winter</span><span id="clock"></span><a href="#home">Back to top ↑</a></div>
+  </footer>
 </body>
 </html>
