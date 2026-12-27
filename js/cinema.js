@@ -30,6 +30,7 @@
     [[23,31],[36,1],[48,1],[33,31]]
   ];
   const panels = [...document.querySelectorAll('canvas')];
+  const signal = document.querySelector('.signal-art');
   const hero = panels[0];
   const visible = new Set();
   const observer = new IntersectionObserver(entries => {
@@ -133,10 +134,32 @@
     }
     ctx.restore();
   }
+  // Decorative phase curves, independent of the measured signals in the study.
+  function drawSignal(canvas) {
+    const {width:w,height:h}=canvas;
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,w,h);
+    const t=seconds*.75;
+    for(let i=0;i<48;i++){
+      const f=i/47;
+      ctx.beginPath();
+      for(let x=0;x<=300;x++){
+        const u=x/300;
+        const phase=u*8.6-t+f*2.6;
+        const envelope=.22+.78*Math.sin(Math.PI*u)**2;
+        const y=.5+envelope*(.29*Math.sin(phase)+.105*Math.sin(phase*2.1+f*3+t*.6));
+        ctx.lineTo(u*w,y*h);
+      }
+      ctx.strokeStyle=`rgba(245,245,245,${.14+.68*f*f})`;
+      ctx.lineWidth=Math.max(.8,w/830);
+      ctx.stroke();
+    }
+  }
   function draw() {
     for (const panel of visible) {
       if (!panel.width || !panel.height) continue;
-      if (panel.closest('.interlude')) {
+      if (panel === signal) drawSignal(panel);
+      else if (panel.closest('.interlude')) {
         if (panel.dataset.size !== String(panel.width)) {
           engraving(panel);
           panel.dataset.size=panel.width;

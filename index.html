@@ -42,7 +42,7 @@
           <a class="pill" href="#works">View my work</a>
         </div>
       </div>
-      <p>I’m Winter, based in Nellore, India. I make websites for shops and independent creatives. I also edit films and write fiction.</p>
+      <p><a class="founder" href="https://rootzerodesk.vercel.app/">Co-founder, Root Zero ↗</a>I’m Winter, based in Nellore, India. I make websites for shops and independent creatives. I also edit films and write fiction.</p>
       <button class="motion">Pause motion</button>
     </section>
     <div class="credits" aria-label="Selected projects">
@@ -114,10 +114,18 @@
     </section>
     <section class="engineering" id="engineering">
       <h2>Engineering projects</h2>
-      <button class="study" aria-haspopup="dialog" onclick="document.getElementById('visit').showModal()">
-        <img src="engineering/farm.svg" alt="" loading="lazy">
-        <span><small>Electrical engineering · Simulink</small>Wind, solar and the grid ↗</span>
-      </button>
+      <div class="study">
+        <canvas class="signal-art" aria-hidden="true"></canvas>
+        <div>
+          <small>Electrical engineering · Simulink</small>
+          <h3 id="study-title">Grid-Interfaced Hybrid System Performance Improvement with
+            <button class="term" aria-describedby="dpfc">DPFC<span role="tooltip" id="dpfc">Distributed Power Flow Controller</span></button>
+            using
+            <button class="term" aria-describedby="zsi">ZSI<span role="tooltip" id="zsi">Impedance Source Inverter</span></button>
+          </h3>
+          <button class="open-study" aria-haspopup="dialog" aria-describedby="study-title" onclick="document.getElementById('visit').showModal()">View project ↗</button>
+        </div>
+      </div>
       <dialog id="visit" aria-labelledby="visit-title">
         <form method="dialog">
           <h2 id="visit-title">Visit the project page?</h2>
@@ -136,8 +144,13 @@
       <div>
         <h2>About me</h2>
         <p>I’m Winter, an independent designer, developer and film editor based in Nellore, Andhra Pradesh.</p>
+        <div class="studio-story">
+          <a href="https://rootzerodesk.vercel.app/about">Co-founder, Root Zero ↗</a>
+          <p>I had an idea for a digital studio and asked three of my schoolmates to build it with me. All three said yes. Today, the four of us help people present their work through websites, résumés and social media.</p>
+        </div>
         <p>I like being the person who sketches a page and the one who gets it working on a phone. It means I can change my mind about the layout as soon as I try it.</p>
-        <p>At the moment, I’m also writing <a href="https://blueprints-for-tomorrow.vercel.app">Cold Filter Coffee</a>, a story set between Chennai and Bengaluru.</p>
+        <p>In <a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a>, Dev is out of work and trying to build a life for himself while fighting for the legal right to adopt a little girl.</p>
+        <p>I’m also writing <em>Aathi</em>, an ongoing story rooted in the folklore of the Cauvery delta. It follows a forensic pathologist drawn into a village’s secrets.</p>
       </div>
     </section>
     <section id="questions" class="split">
@@ -161,7 +174,7 @@
       <div><h3>Winter</h3><a href="#about">About me</a><a href="#works">Selected work</a><a href="#questions">FAQ</a></div>
       <div><h3>Projects</h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture</a><a href="https://ranastores.vercel.app">Rana Stores</a><a href="https://nandini-portfolio-bay.vercel.app">Nandini</a></div>
       <div><h3>Services</h3><a href="#web">Websites</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="#partner">Monthly support</a></div>
-      <div><h3>Writing</h3><a href="https://blueprints-for-tomorrow.vercel.app">Inkwell Reveries</a></div>
+      <div><h3>Writing</h3><a href="https://inkwellreveries.vercel.app/">Inkwell Reveries</a><a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a></div>
       <div><h3>Contact</h3><a href="mailto:saikrishnam966@gmail.com">Email</a><a href="https://wa.me/917997973038">WhatsApp ↗</a><a href="https://github.com/Winter23879">GitHub ↗</a></div>
     </div>
     <svg class="wordmark" viewBox="0 0 1000 160" aria-hidden="true"><text x="-10" y="150" textLength="1020" lengthAdjust="spacingAndGlyphs">WINTER</text></svg>
