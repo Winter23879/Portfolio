@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" stroke="#dedede" stroke-width="1.6" fill="none" stroke-linejoin="round">
+ <style>
+ .spin{animation:spin 9s linear infinite}.flow{stroke-dasharray:5 24;stroke-width:3;animation:flow 2s linear infinite}
+ @keyframes spin{to{transform:rotate(360deg)}}@keyframes flow{to{stroke-dashoffset:-116}}
+ @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+ </style>
+ <defs>
+  <path id="blade" d="M0 0Q-9-14-6-31L1-91Q5-45 4-19L2 0Z"/>
+  <g id="mill"><path d="M-5 165L-1 0H2L6 165Z"/><g class="spin"><use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/></g><circle r="5" fill="#141414"/></g>
+  <g id="panel" fill="#111"><path d="M0 0L160 12L201-37L41-49ZM10-12L170 0M20-24L180-12M31-37L191-25M27 2L68-47M54 4L95-45M81 6L122-43M108 8L149-41M135 10L176-39M28 2V20M144 11V29M175-5V11" /></g>
+  <g id="tower"><path d="M-33 180L-11 103L0 0L11 103L33 180M-33 180L18 126L-11 103L9 77L-6 52L4 32M33 180L-18 126L11 103L-9 77L6 52L-4 32M-44 78H44L0 60ZM-34 45H34L0 28ZM-39 78V91M39 78V91M-30 45V57M30 45V57"/></g>
+  <path id="cable" d="M126 296L374 346H600V272M1050 323L876 346H600"/>
+ </defs>
+ <g stroke="#555" stroke-width="1">
+  <path d="M0 286L131 264L400 302L608 251L741 279L945 240L1200 266M0 330L360 396H926L1200 337M0 241L247 220L553 245L811 217L1200 239"/>
+  <path d="M0 193Q146 126 269 186T494 196Q708 102 858 168T1200 164" stroke-dasharray="2 5"/>
+ </g>
+ <use href="#mill" transform="translate(392 163) scale(.62)"/>
+ <use href="#mill" transform="translate(280 151) scale(.85)"/>
+ <use href="#mill" transform="translate(126 113) scale(1.11)"/>
+ <use href="#tower" transform="translate(600 56) scale(1.2)"/>
+ <path d="M553 165Q454 215 340 191M564 124Q430 174 341 150M647 165Q795 203 954 157M636 124Q806 170 950 119" opacity=".56"/>
+ <use href="#panel" transform="translate(766 216) scale(.65)"/>
+ <use href="#panel" transform="translate(912 227) scale(.65)"/>
+ <use href="#panel" transform="translate(701 276) scale(.9)"/>
+ <use href="#panel" transform="translate(903 294) scale(1.06)"/>
+ <use href="#cable" stroke="#656565"/><use href="#cable" class="flow"/>
+ <circle cx="600" cy="346" r="5" fill="white"/>
+</svg>

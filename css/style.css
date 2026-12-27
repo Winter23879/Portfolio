@@ -188,6 +188,17 @@ article p { min-height:4.5em; }
 .interlude div:has(a:hover) a:not(:hover) { opacity:.42; }
 .still * { animation-play-state:paused!important; }
 .reviews { overflow:clip; text-align:center; padding:100px 0 125px; }
+.engineering { margin:clamp(64px,8vw,106px) var(--pad); }
+.study { display:block; width:100%; text-align:left; margin-top:36px; border:1px solid var(--line); border-radius:9px; background:#0d0e10; overflow:hidden; }
+.study img { display:block; width:100%; transition:transform .8s; }
+.study:hover img { transform:scale(1.035); }
+.study span { display:block; padding:clamp(20px,3vw,46px); border-top:1px solid var(--line); font-size:clamp(21px,3vw,39px); letter-spacing:-.04em; }
+.study small { display:block; color:#aaa; letter-spacing:0; font-size:14px; margin-bottom:8px; }
+#visit { background:#101113; color:white; margin:auto; width:min(92%,490px); border:1px solid #444; padding:32px; border-radius:12px; }
+#visit::backdrop { background:#000b; backdrop-filter:blur(8px); }
+#visit h2 { font-size:30px; }
+#visit p { margin:16px 0 26px; color:#bbb; }
+@media(min-width:901px) and (max-width:1080px) { nav { gap:14px; left:47%; } }
 .reviews h2,#questions h2 { font-size:clamp(30px,3vw,40px); }
 .quotes { display:grid; grid-template-columns:repeat(3,1fr); border-block:1px solid #ffffff10; padding:0 var(--pad); margin:38px 0; }
 figure { padding:64px 11%; border-left:1px solid #ffffff10; display:flex; flex-direction:column; align-items:center; gap:24px; }

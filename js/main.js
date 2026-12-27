@@ -166,6 +166,12 @@ window.addEventListener('scroll', render, {passive:true});
 reduced.addEventListener('change', layout);
 document.fonts.ready.then(layout);
 layout();
+if (location.hash === '#engineering') {
+  window.addEventListener('load', () => {
+    layout();
+    document.getElementById('engineering').scrollIntoView({behavior:'instant'});
+  }, {once:true});
+}
 
 function openService() {
   const target = document.getElementById(location.hash.slice(1));

@@ -20,6 +20,7 @@
     <nav id="links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#works">Selected work</a>
+      <a href="#engineering">Engineering</a>
       <a href="#about">About me</a>
       <a href="#questions">FAQ</a>
     </nav>
@@ -102,7 +103,7 @@
       <canvas aria-hidden="true"></canvas>
       <div><a href="#web">Web design</a><a href="#web">Development</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="https://blueprints-for-tomorrow.vercel.app">Writing</a></div>
     </section>
-    <section class="reviews">
+    <section class="reviews" hidden>
       <h2>Client feedback</h2>
       <div class="quotes">
         <figure><b>A</b><blockquote>“We kept getting the same question about sofa sizes. Now we can send customers straight to the room planner.”</blockquote><figcaption>Sample quote · Furniture shop</figcaption></figure>
@@ -110,6 +111,20 @@
         <figure><b>R</b><blockquote>“We went through the shop on my phone and moved the delivery details up. It was a small change, but that’s what people ask us about first.”</blockquote><figcaption>Sample quote · Appliance shop</figcaption></figure>
       </div>
       <div class="pager"><button aria-label="Previous quote">←</button><button aria-label="Next quote">→</button></div>
+    </section>
+    <section class="engineering" id="engineering">
+      <h2>Engineering projects</h2>
+      <button class="study" aria-haspopup="dialog" onclick="document.getElementById('visit').showModal()">
+        <img src="engineering/farm.svg" alt="" loading="lazy">
+        <span><small>Electrical engineering · Simulink</small>Wind, solar and the grid ↗</span>
+      </button>
+      <dialog id="visit" aria-labelledby="visit-title">
+        <form method="dialog">
+          <h2 id="visit-title">Visit the project page?</h2>
+          <p>Explore the circuits, inspect the Simulink settings and compare the waveforms.</p>
+          <div class="actions"><button class="pill">Stay here</button><a class="pill light" href="engineering/" onclick="this.closest('dialog').close()">Visit project ↗</a></div>
+        </form>
+      </dialog>
     </section>
     <section class="partner" id="partner">
       <div><small>Ongoing work</small><h2>Need a hand<br>after launch?</h2>

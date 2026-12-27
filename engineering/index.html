@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wind, solar and the grid · Winter</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="model.js"></script>
+  <script defer src="final.js"></script>
+  <script defer src="samples.js"></script>
+  <script defer src="study.js"></script>
+  <script defer src="explorer.js"></script>
+</head>
+<body id="top">
+  <div class="loader" aria-hidden="true"><div></div></div>
+  <header>
+    <a class="logo" href="../"><img src="../assets/mark.svg" alt="">Winter</a>
+    <a href="../#engineering">← Portfolio</a>
+  </header>
+  <main>
+    <section class="cover">
+      <svg class="drawing" viewBox="0 0 400 480" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" stroke="#303030" fill="none"/></pattern>
+          <path id="blade" d="M-3 -10C-6-28 -23-24 -15-78L1-175Q8-163 6-68L4-10ZM-3-10L1-175"/>
+        </defs>
+        <rect width="400" height="480" fill="url(#grid)"/>
+        <g fill="none" stroke="#686868" transform="translate(200 196)">
+          <circle r="176" stroke-dasharray="3 6"/><circle r="146" stroke="#363636"/>
+          <path d="M-192 0H192M0-188V257M-154 248H154M-116 254H116" stroke-dasharray="6 6"/>
+          <path d="M-6 9L-13 248H13L6 9M-9 125H9M-11 201H11" fill="#101010"/>
+          <g stroke="#dedede" fill="#111" class="rotor"><use href="#blade"/><use href="#blade" transform="rotate(120)"/><use href="#blade" transform="rotate(240)"/><circle r="11"/><circle r="5"/></g>
+        </g>
+      </svg>
+      <small>My final year project &nbsp; / &nbsp; Electrical engineering</small>
+      <h1>Wind, solar<br>and the grid</h1>
+      <p>For my final year project, my team studied how changing the DC link between two converters affects voltage in a grid-connected wind and solar system.</p>
+      <p>I used our two Simulink files to build this interactive circuit explorer. The recorded traces come from our report and scope images. The live plots use simplified calculations that run in your browser.</p>
+      <details><summary><span>See full description</span></summary>
+        <h3>Grid Interfaced Hybrid System Performance Improvement with Distributed Power Flow Controller using Impedance Source Inverter</h3>
+        <p>We looked at two parts of the system. The first turns energy from sunlight and moving air into electricity. The second controls how that electricity reaches an AC line.</p>
+        <p>On the solar side, the controller compares successive power and voltage readings to decide how to adjust the switch. The boost circuit raises the panel voltage. An inverter then produces three-phase AC. On the wind side, a turbine drives a generator. Six diodes rectify its output.</p>
+        <p>The earlier circuit connects two bridges across one DC capacitor. The revised circuit puts an inductor in each rail and two capacitors across opposite rails. This arrangement is called a Z-source network. With suitable switching it can boost voltage within the converter.</p>
+        <p>Our report proposed a distributed power flow controller (DPFC). The saved circuits show a shared electrical connection between the bridges. They don’t establish independent DC stores or third-harmonic power exchange, so I’ve limited the comparison here to the circuits we can inspect.</p>
+        <p>Snehalatha Bojja, M. Leela Krishna Reddy and Kavya Marella<br>Narayana Engineering College, Gudur · Guided by R. Iruthaya Raj</p>
+      </details>
+    </section>
+    <div class="study-layout">
+      <nav class="contents" aria-label="Project contents">
+        <button type="button" aria-controls="sections" aria-expanded="false">Contents <span id="currentSection"></span></button>
+        <div id="sections">
+          <small>Contents</small>
+          <a href="#approach"><span>(01)</span>Problem and approach</a>
+          <a href="#compare"><span>(02)</span>DC link configurations</a>
+          <a href="#plant"><span>(03)</span>Wind and solar subsystems</a>
+          <a href="#scope"><span>(04)</span>Waveforms and readings</a>
+          <a href="#models"><span>(05)</span>Simulink model explorer</a>
+          <a href="#result"><span>(06)</span>Final result</a>
+        </div>
+      </nav>
+      <div class="chapters">
+    <section class="pair" id="approach">
+      <div><small>The problem</small><h2>Variable input voltage</h2><p>When a cloud shades the panels, their power output drops. If the DC voltage falls too far, the inverter can’t produce the AC voltage the line needs.</p></div>
+      <div><small>Our approach</small><h2>Impedance network</h2><p>We added two inductors and two capacitors between the converter bridges. With the right switching sequence, this network can raise the DC voltage. It can’t supply missing power during a prolonged shortfall.</p></div>
+    </section>
+    <section id="compare">
+      <small>02 / Circuit comparison</small><h2>DC link configurations</h2>
+      <p>Hover, tap or focus a block to read its settings. These simplified views show the DC link between the same two six-switch bridges. The moving dashes trace connections.</p>
+      <div class="circuit" data-scene="early"><h3>Earlier circuit · Shared DC link</h3><p>Both bridges use the same pair of rails. One capacitor sits across them.</p></div>
+      <div class="circuit" data-scene="final"><h3>Revised circuit · Z-source link</h3><p>Each diagonal connects opposite rails. The wires cross without joining. The larger capacitor on the right sits across the output.</p></div>
+    </section>
+    <section id="plant">
+      <small>03 / Generation</small><h2>Wind and solar subsystems</h2>
+      <img class="farm" src="farm.svg" alt="Rotating wind turbines and a solar array connected to a transmission tower">
+      <p>Our proposed plant paired a 9 MW wind farm with 1 MW of solar panels at a common 25 kV bus. The saved subsystem models use different ratings. The block diagrams below show the main stages and their settings. For individual wiring connections, open the <a href="#models">model explorer</a>.</p>
+      <div class="circuit" data-scene="solar"><h3>Solar farm</h3><p>Ten modules in series make one string. Forty parallel strings give 85.26 kW under standard test conditions. The saved test uses 500 W/m² of sunlight at 30 °C.</p></div>
+      <div class="circuit" data-scene="wind"><h3>Wind farm</h3><p>Wind turns the rotor. The generator produces three-phase AC and the diode bridge converts it to DC. The turbine and machine have different power ratings in the model.</p></div>
+      <div class="circuit" data-scene="line"><h3>Grid connection</h3><p>Three transformers couple the converter to the line. Each load has three resistance and inductance branches. The saved source runs at 50 Hz.</p></div>
+    </section>
+    <section id="scope">
+      <small>04 / Oscilloscope</small><h2>Waveforms and readings</h2>
+      <p>Change the sunlight or duty cycle to see the solar circuit respond. Switch to a captured waveform to inspect the original study. Pause or drag across the plot to read a sample.</p>
+      <div class="instrument">
+        <div class="tools"><select id="signal" aria-label="Signal source"></select><select id="channel" aria-label="Channel"></select><button id="play">Pause</button><button id="reset">Restart</button></div>
+        <div id="controls">
+          <label>Sunlight <output id="irr"></output><input id="sun" type="range" min="100" max="1000" value="500" step="10"></label>
+          <label>Duty cycle <output id="pct"></output><input id="duty" type="range" min="5" max="75" value="35"></label>
+          <label><input type="checkbox" id="cloud" checked> Passing cloud</label>
+        </div>
+        <p id="caption"></p>
+        <canvas id="wave" tabindex="0" aria-label="Waveform. Use left and right arrows to inspect samples."></canvas>
+        <div id="readings"></div>
+        <details><summary>Sample table</summary><div class="overflow"><table id="table"></table></div><button id="download">Download CSV ↓</button></details>
+      </div>
+    </section>
+    <section id="models">
+      <small>05 / Simulink model explorer</small>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="circuitTitle"></h2>
+        <p id="circuitPurpose"></p>
+      </div>
+      <select id="version" aria-label="Model version"><option>Revised · Finali Simulation</option><option>Earlier · Manual_DPFC_1st</option></select>
+      <div class="tools" id="tabs"></div>
+      <p class="hint">Hover over a block or select it by name to see its settings. Click to pin.</p>
+      <div class="explorer">
+        <div class="overflow" id="scroll"><svg id="plot" aria-label="Simulink block map"></svg></div>
+        <aside>
+          <select id="picker" aria-label="Find block"></select><h3 id="block"></h3><small id="kind"></small><pre id="stats"></pre>
+          <div class="tools"><button id="inside" hidden>Open subsystem</button><button id="lock">Pin</button></div>
+          <details><summary>Connected ports</summary><div id="neighbors"></div></details>
+          <details><summary>Block fields</summary><pre id="raw"></pre></details>
+        </aside>
+      </div>
+      <div class="tools"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit circuit</button><small id="count"></small></div>
+      <p class="hint">Block positions and connections come from the Simulink files. Wire routes are simplified.</p>
+    </section>
+    <section id="result">
+      <small>06 / Final result</small><h2>DC link transient</h2>
+      <p>From the DC voltage plot, I estimated a peak of 1,358 V at 0.228 seconds. By the end of the capture, at 0.421 seconds, the voltage had dropped to about 726 V.</p>
+      <a class="pill" href="#scope" id="resultLink">Inspect the DC trace ↑</a>
+      <p>That peak lasted only briefly. To measure the improvement, we’d need to run both circuits with the same inputs, load and duration, then compare voltage ripple and distortion. The saved plots alone can’t tell us how much performance improved.</p>
+      <a href="../#engineering">← Back to engineering projects</a>
+    </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
