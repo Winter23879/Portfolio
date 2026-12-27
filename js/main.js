@@ -76,7 +76,31 @@ const words = statement.textContent.split(' ').map(word => {
 });
 statement.replaceChildren(...words);
 const clamp = (value, max) => Math.min(max, Math.max(0, value));
-let distance = 0;
+const interlude = document.querySelector('.interlude');
+const titles = [...interlude.querySelectorAll('a')];
+let distance = 0, stageTop = 65, revealLength = 0;
+let previousProgress = -1;
+
+function reveal(progress) {
+  if (previousProgress === progress) return;
+  previousProgress = progress;
+  const ease = t => {
+    const x = clamp(t, 1);
+    return x * x * (3 - 2 * x);
+  };
+  const background = ease(progress / .32);
+  // Keep the artwork opaque, even if scrolling stops halfway through.
+  interlude.style.clipPath = `inset(0 0 0 ${(1 - background) * 100}%)`;
+  interlude.style.setProperty('--zoom', 1.5 - .5 * ease(progress / .8));
+  interlude.style.pointerEvents = progress > .4 ? 'auto' : 'none';
+  track.style.pointerEvents = background === 1 ? 'none' : '';
+  titles.forEach((title, i) => {
+    const amount = ease((progress - .36 - i * .092) / .17);
+    title.style.opacity = amount;
+    title.style.transform = `translateY(${(1 - amount) * .7}em)`;
+    title.style.pointerEvents = amount > .75 ? 'auto' : 'none';
+  });
+}
 
 function render() {
   header.classList.toggle('scrolled', scrollY > 50);
@@ -87,28 +111,56 @@ function render() {
       word.style.setProperty('--lit', .16 + .84 * clamp((progress * words.length - i) / 8 + .5, 1));
     });
   }
-  if (distance) {
-    const shift = clamp(65 - work.getBoundingClientRect().top, distance);
-    track.style.setProperty('--shift', `${-shift}px`);
+  if (revealLength) {
+    const travel = stageTop - work.getBoundingClientRect().top;
+    track.style.setProperty('--shift', `${-clamp(travel, distance)}px`);
+    reveal(clamp((travel - distance) / revealLength, 1));
   }
 }
 
 function layout() {
   work.classList.toggle('pinned', pin.matches);
+  const animate = !reduced.matches && !document.body.classList.contains('still');
+  work.classList.toggle('sequence', animate);
+  if (animate && interlude.parentNode !== stage) stage.append(interlude);
+  if (!animate && interlude.parentNode === stage) {
+    work.after(interlude);
+    interlude.removeAttribute('style');
+    titles.forEach(title => title.removeAttribute('style'));
+    track.style.removeProperty('pointer-events');
+  }
   distance = pin.matches ? track.offsetWidth - stage.clientWidth : 0;
-  work.style.height = distance ? `${distance + stage.offsetHeight}px` : '';
+  const height = stage.offsetHeight;
+  stageTop = pin.matches ? 65 : interlude.offsetHeight + 65 - height;
+  stage.style.setProperty('--stage-top', `${stageTop}px`);
+  revealLength = animate ? interlude.offsetHeight * 1.55 : 0;
+  work.style.height = distance || revealLength ? `${distance + height + revealLength}px` : '';
+  previousProgress = -1;
   if (reduced.matches) words.forEach(word => word.style.removeProperty('--lit'));
   render();
 }
 
 // Keep keyboard focus on screen as tabbing moves between projects.
 track.addEventListener('focusin', event => {
-  if (!distance || !event.target.matches(':focus-visible')) return;
+  if (!event.target.matches(':focus-visible')) return;
+  if (!distance) {
+    if (revealLength && previousProgress > 0) {
+      window.scrollTo({top:scrollY + work.getBoundingClientRect().top - stageTop, behavior:'instant'});
+    }
+    return;
+  }
   const item = event.target.closest('article, .intro');
   const offset = item.getBoundingClientRect().left - track.getBoundingClientRect().left;
   const shift = clamp(offset - (stage.clientWidth - item.offsetWidth) / 2, distance);
   window.scrollTo({ top:scrollY + work.getBoundingClientRect().top - 65 + shift, behavior:'instant' });
 });
+interlude.addEventListener('focusin', event => {
+  if (revealLength && event.target.matches(':focus-visible') && previousProgress < .91) {
+    window.scrollTo({top:scrollY + work.getBoundingClientRect().top - stageTop + distance + revealLength, behavior:'instant'});
+  }
+});
+motion.addEventListener('click', layout);
+new ResizeObserver(layout).observe(track);
 window.addEventListener('resize', layout);
 window.addEventListener('scroll', render, {passive:true});
 reduced.addEventListener('change', layout);

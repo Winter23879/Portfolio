@@ -175,6 +175,16 @@ article p { min-height:4.5em; }
 .interlude canvas { width:min(880px,98vw); height:auto; aspect-ratio:1; position:absolute; z-index:-1; animation:turn 75s linear infinite; }
 @keyframes turn { to { transform:rotate(360deg); } }
 .interlude a { display:block; text-align:center; color:white; font:normal min(7vw,92px)/1.04 Georgia,serif; text-transform:uppercase; letter-spacing:-.045em; transition:opacity .35s; }
+.sequence .stage { position:sticky; top:var(--stage-top,65px); overflow:clip; }
+.sequence .interlude {
+  position:absolute; inset:auto 0 0; height:calc(100svh - 65px);
+  min-height:0; padding:0; z-index:1;
+}
+.sequence .interlude canvas { scale:var(--zoom,1); }
+.sequence .interlude a { font-size:min(7vw,15svh,92px); transition:none; }
+@media(max-width:900px) {
+  .sequence .interlude a { font-size:min(10vw,14svh); }
+}
 .interlude div:has(a:hover) a:not(:hover) { opacity:.42; }
 .still * { animation-play-state:paused!important; }
 .reviews { overflow:clip; text-align:center; padding:100px 0 125px; }
@@ -237,12 +247,11 @@ footer h2 { font-size:clamp(17px,2vw,25px); text-align:center; font-weight:520; 
 @media(prefers-reduced-motion:no-preference) {
   .showcase span { transition:left .32s ease-out,top .32s ease-out; }
   @supports (animation-timeline:view()) {
-    .showcase,.interlude a,.partner {
+    .showcase,.partner {
       animation:arrive linear both;
       animation-timeline:view();
       animation-range:entry 0% entry 70%;
     }
-    .interlude a { animation-range:entry 0% entry 100%; }
     @keyframes arrive {
       from { opacity:.3; transform:translateY(36px) scale(.91); }
       to { opacity:1; transform:none; }
