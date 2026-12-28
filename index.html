@@ -140,7 +140,22 @@
       <ul><li>New pages and product launches</li><li>Changes to copy and images</li><li>Small fixes and mobile checks</li><li>One point of contact</li></ul>
     </section>
     <section class="split" id="about">
-      <img loading="lazy" src="assets/winter.webp" alt="Portrait of Winter">
+      <figure class="signature" aria-hidden="true">
+        <svg viewBox="0 0 420 560" fill="none">
+          <defs>
+            <linearGradient id="sigLine"><stop stop-color="#f5f8fa" stop-opacity=".18"/><stop offset=".5" stop-color="#f5f8fa" stop-opacity=".92"/><stop offset="1" stop-color="#f5f8fa" stop-opacity=".18"/></linearGradient>
+          </defs>
+          <rect x="1" y="1" width="418" height="558" stroke="#ffffff33"/>
+          <path d="M28 28h24M28 28v24M392 28h-24M392 28v24M28 532h24M28 532v-24M392 532h-24M392 532v-24" stroke="#ffffff66"/>
+          <path d="M28 84H392M28 476H392" stroke="#ffffff22"/>
+          <path d="M44 280C96 280 96 140 148 140C200 140 200 420 252 420C304 420 304 210 356 210H376" stroke="url(#sigLine)" stroke-width="1.6" class="sig-trace"/>
+          <path d="M44 280C96 280 96 420 148 420C200 420 200 140 252 140C304 140 304 350 356 350H376" stroke="#ffffff24" stroke-width="1"/>
+          <circle cx="44" cy="280" r="3" fill="#f5f8fa"/><circle cx="376" cy="210" r="3" fill="#f5f8fa"/>
+          <text x="44" y="66" fill="#a8b0bc" font-family="Consolas,monospace" font-size="12" letter-spacing="2">WINTER / NELLORE IN</text>
+          <text x="44" y="510" fill="#a8b0bc" font-family="Consolas,monospace" font-size="12" letter-spacing="2">DESIGN · CODE · POWER SYSTEMS</text>
+          <text x="356" y="510" fill="#f5f8fa" font-family="Consolas,monospace" font-size="12" text-anchor="end">01</text>
+        </svg>
+      </figure>
       <div>
         <h2>About me</h2>
         <p>I’m Winter, an independent designer, developer and film editor based in Nellore, Andhra Pradesh.</p>
@@ -151,7 +166,7 @@
       </div>
     </section>
     <section id="questions" class="split">
-      <div><h2>Before we start</h2><a class="pill" href="mailto:saikrishnam966@gmail.com">Ask me a question ↗</a></div>
+      <div><h2>Before we start</h2><a class="pill" href="#contact">Ask me a question ↓</a></div>
       <div>
         <details><summary>What should I send you?</summary><p>A few lines about the project, who it’s for and when you need it. If you already have a site, include a link.</p></details>
         <details><summary>Can you work with my designs?</summary><p>Yes. Send the Figma file and tell me which parts are settled and where you’d like a second opinion.</p></details>
@@ -163,10 +178,25 @@
         <details><summary>What happens after launch?</summary><p>I can walk you through the files or stay involved for <a href="#partner">monthly updates</a>. We’ll decide what you need before I quote.</p></details>
       </div>
     </section>
+    <section id="contact" class="split" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Tell me what you’re working on and where you could use a hand.</p>
+        <a href="mailto:saikrishnam966@gmail.com">saikrishnam966@gmail.com ↗</a>
+        <a href="https://wa.me/917997973038">WhatsApp ↗</a>
+      </div>
+      <form action="https://formsubmit.co/saikrishnam966@gmail.com" method="post">
+        <input type="hidden" name="_subject" value="New message from Winter’s portfolio">
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
+        <label>Your name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
+        <label>Email address<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+        <label>Message<textarea name="message" rows="4" required maxlength="5000"></textarea></label>
+        <div class="send"><button class="pill light" type="submit">Send message ↗</button><small>Delivered via FormSubmit</small></div>
+      </form>
+    </section>
   </main>
-  <footer id="contact">
+  <footer>
     <canvas class="emblem" aria-hidden="true"></canvas>
-    <h2><a href="mailto:saikrishnam966@gmail.com">saikrishnam966@gmail.com ↗</a></h2>
     <div class="directory">
       <div><h3>Winter</h3><a href="#about">About me</a><a href="#works">Selected work</a><a href="#questions">FAQ</a></div>
       <div><h3>Projects</h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture</a><a href="https://ranastores.vercel.app">Rana Stores</a><a href="https://nandini-portfolio-bay.vercel.app">Nandini</a></div>
