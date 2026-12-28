@@ -1,3 +1,25 @@
+const filters = document.querySelector('.filters');
+const projects = document.querySelectorAll('[data-group]');
+function filterProjects(group) {
+  for (const button of filters.children) {
+    button.setAttribute('aria-pressed', String(button.dataset.filter === group));
+  }
+  for (const project of projects) {
+    project.hidden = group !== 'all' && !project.dataset.group.split(' ').includes(group);
+  }
+}
+filters.hidden = false;
+filters.addEventListener('click', event => {
+  if (event.target.dataset.filter) filterProjects(event.target.dataset.filter);
+});
+window.addEventListener('hashchange', () => {
+  const project = document.getElementById(location.hash.slice(1));
+  if (project?.matches('[data-group][hidden]')) {
+    filterProjects('all');
+    project.scrollIntoView();
+  }
+});
+
 const header = document.querySelector('header');
 const toggle = document.querySelector('.toggle');
 const hero = document.querySelector('.hero');
@@ -55,6 +77,20 @@ const stage = work.querySelector('.stage');
 const track = stage.querySelector('.track');
 const pin = matchMedia('(min-width:901px) and (min-height:610px) and (prefers-reduced-motion:no-preference)');
 const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+const tools = document.querySelector('#tools');
+for (const list of tools.querySelectorAll('ul')) {
+  const band = document.createElement('div');
+  band.className = 'skill-band';
+  list.replaceWith(band);
+  const copy = () => {
+    const clone = list.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    return clone;
+  };
+  band.append(copy(), list, copy());
+}
+const band = tools.querySelector('.skill-band');
+let bandTravel = 0;
 const showcase = document.querySelector('.showcase');
 const badge = showcase.querySelector('span');
 showcase.addEventListener('pointermove', event => {
@@ -104,6 +140,13 @@ function reveal(progress) {
 
 function render() {
   header.classList.toggle('scrolled', scrollY > 50);
+  if (bandTravel) {
+    const bounds = tools.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < innerHeight) {
+      const progress = clamp((innerHeight - bounds.top) / (innerHeight + bounds.height), 1);
+      tools.style.setProperty('--drift', `${(progress - .5) * bandTravel}px`);
+    }
+  }
   const y = statement.getBoundingClientRect().top;
   if (!reduced.matches && y < innerHeight && y > -innerHeight) {
     const progress = (0.82 - y / innerHeight) * 1.4;
@@ -121,6 +164,9 @@ function render() {
 function layout() {
   work.classList.toggle('pinned', pin.matches);
   const animate = !reduced.matches && !document.body.classList.contains('still');
+  tools.classList.toggle('moving', animate);
+  // Travel one full list width, even when the band spans a wide display.
+  bandTravel = animate ? band.firstElementChild.offsetWidth : 0;
   work.classList.toggle('sequence', animate);
   if (animate && interlude.parentNode !== stage) stage.append(interlude);
   if (!animate && interlude.parentNode === stage) {
@@ -179,6 +225,76 @@ function openService() {
 }
 window.addEventListener('hashchange', openService);
 openService();
+
+// Draw a different family of oscilloscope curves for each service.
+function setupHireSignal() {
+  const hire = document.querySelector('#hire');
+  const group = hire.querySelector('.hire-traces');
+  const dot = hire.querySelector('circle');
+  const traces = Array.from({length: 11}, (_, i) => {
+    const path = document.createElementNS(group.namespaceURI, 'path');
+    path.setAttribute('stroke-width', i === 5 ? 1.2 : .65);
+    path.setAttribute('opacity', i === 5 ? 1 : .42);
+    return group.appendChild(path);
+  });
+  const frequencies = [[1,2],[2,3],[1,3],[3,4],[2,5],[3,2],[4,3],[3,5],[5,2],[4,5]];
+  const points = 180;
+  function shape(index) {
+    const [x,y] = frequencies[index];
+    return traces.map((_, i) => Array.from({length:points+1}, (_, j) => {
+      const t = j / points * 2 * Math.PI;
+      return [140 * Math.sin(x*t + (i-5)*.055), 74 * Math.sin(y*t + index*.31)];
+    }));
+  }
+  let current = shape(0);
+  let frame, selected = 0;
+  function draw(index, enter = false) {
+    cancelAnimationFrame(frame);
+    selected = index;
+    const from = current;
+    const to = shape(index);
+    const start = performance.now();
+    function tick(now) {
+      const still = reduced.matches || document.body.classList.contains('still');
+      const progress = still ? 1 : clamp((now-start)/(enter ? 1400 : 650), 1);
+      const mix = progress * progress * (3 - 2 * progress);
+      const head = Math.round(points * progress);
+      current = to.map((line,i) => line.map(([x,y],j) => {
+        const [a,b] = from[i][j];
+        return [a+(x-a)*mix, b+(y-b)*mix];
+      }));
+      traces.forEach((path,i) => {
+        const line = enter ? current[i].slice(0,head+1) : current[i];
+        path.setAttribute('d','M'+line.map(([x,y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
+      });
+      const [x,y] = current[5][head];
+      dot.setAttribute('cx',x);
+      dot.setAttribute('cy',y);
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    draw(selected,true);
+  }, {threshold:.15});
+  observer.observe(hire);
+  const message = document.querySelector('#contact textarea');
+  let draft = '';
+  hire.querySelectorAll('a').forEach((link,i) => {
+    const preview = () => draw(i);
+    link.addEventListener('pointerenter',preview);
+    link.addEventListener('focus',preview);
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (message.value && message.value !== draft) return;
+      draft = `Hi Winter, I’d like to discuss a project with you.\nService: ${link.textContent}\n\n`;
+      message.value = draft;
+    });
+  });
+}
+setupHireSignal();
 
 const quotes = document.querySelector('.quotes');
 document.querySelectorAll('.pager button').forEach((button,i) => {

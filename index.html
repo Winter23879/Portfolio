@@ -18,9 +18,9 @@
   <header>
     <a class="logo" href="#home"><img src="assets/mark.svg" alt="">Winter</a>
     <nav id="links" aria-label="Main">
-      <a href="#services">Services</a>
       <a href="#works">Selected work</a>
-      <a href="#engineering">Engineering</a>
+      <a href="#engineering">Projects</a>
+      <a href="#hire">Services</a>
       <a href="#about">About me</a>
       <a href="#questions">FAQ</a>
     </nav>
@@ -40,6 +40,7 @@
         <div class="actions">
           <a class="pill light" href="#contact">Start a project</a>
           <a class="pill" href="#works">View my work</a>
+          <a class="resume-link" href="resume.html">View résumé ↗</a>
         </div>
       </div>
       <p><a class="founder" href="https://rootzerodesk.vercel.app/">Co-founder, Root Zero ↗</a>I’m Winter, based in Nellore, India. I make websites for shops and independent creatives. I also edit films and write fiction.</p>
@@ -59,12 +60,24 @@
       <img src="assets/ranastores.webp" alt="">
       <span class="pill light">Selected work ↗</span>
     </a>
-    <section id="services" class="split">
-      <h2>What I do</h2>
-      <div>
-        <details id="web" open><summary>Web design &amp; development</summary><p>I build portfolios, online shops and publishing sites. I start with the content, sketch the pages and write the code.</p></details>
-        <details id="ui"><summary>Interface design</summary><p>I map out tasks like finding a product or placing an order, then make a clickable prototype in Figma so we can try it together.</p></details>
-        <details id="film"><summary>Film editing</summary><p>I cut interviews, short films and trailers. I work through the footage, shape the first cut and finish the colour and titles.</p></details>
+    <section id="tools" aria-label="Web commissions and skills">
+      <div class="skill-row">
+        <ul aria-label="Commissions">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M9 9v11m4-7h5m-5 3h3"/></svg>SaaS websites</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m3 18 5-4 3 2 5-6 5 6"/></svg>Portfolios</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7h8m-8 4h5m-5 6h8m-2-2 2 2-2 2"/></svg>Landing pages</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8Zm4 2V7a4 4 0 0 1 8 0v3"/></svg>Online shops</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact forms</li>
+        </ul>
+      </div>
+      <div class="skill-row">
+        <ul aria-label="Tools I use">
+          <li><b>TS</b>TypeScript</li>
+          <li><b>JS</b>JavaScript</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 5Q7.2 5 6 9.8C9 6.2 11 8 13 9.8Q19 14.6 24 7.4C20 10 19 5 12 5ZM6 12Q1.2 12 0 16.8C3 13.2 5 15 7 16.8Q13 21.6 18 14.4C14 17 13 12 6 12Z"/></svg>Tailwind CSS</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 20V12L3 7m9 5 9-5"/></svg>WebGL</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></svg>Python</li>
+        </ul>
       </div>
     </section>
     <section id="works" aria-label="Selected work">
@@ -73,7 +86,7 @@
           <div class="intro">
             <h2>Selected work</h2>
             <p>The furniture shop started with a question: will this bed fit in my room? For my own library, it was how to make a long chapter comfortable to read on a phone.</p>
-            <p>Here are four sites I’ve designed and built. You can switch between the homepage and a closer look inside each one.</p>
+            <p>Switch between the homepage and an inside view of each site.</p>
             <a class="pill" href="https://github.com/Winter23879">More on GitHub ↗</a>
           </div>
           <article>
@@ -83,8 +96,8 @@
           </article>
           <article>
             <div class="screen"><img src="assets/blueprints-for-tomorrow.webp" alt="Inkwell Reveries library" loading="lazy"></div>
-            <h3><a href="https://blueprints-for-tomorrow.vercel.app">Inkwell Reveries ↗</a><small>Publishing</small></h3>
-            <p>I wanted somewhere to publish my fiction one chapter at a time. I built a small library with a night mode for late readers.</p>
+            <h3><a href="https://inkwellreveries.vercel.app/">Inkwell Reveries ↗</a><small>Publishing</small></h3>
+            <p>I built Inkwell Reveries to publish my stories one chapter at a time. I’m considering opening it up so other writers can publish their own stories for free.</p>
           </article>
           <article>
             <div class="screen"><img src="assets/ranastores.webp" alt="Rana Stores appliance catalogue" loading="lazy"></div>
@@ -101,7 +114,7 @@
     </section>
     <section class="interlude" aria-label="Disciplines">
       <canvas aria-hidden="true"></canvas>
-      <div><a href="#web">Web design</a><a href="#web">Development</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="https://blueprints-for-tomorrow.vercel.app">Writing</a></div>
+      <div><a href="#web">Web design</a><a href="#web">Development</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="https://inkwellreveries.vercel.app/">Writing</a></div>
     </section>
     <section class="reviews" hidden>
       <h2>Client feedback</h2>
@@ -113,11 +126,33 @@
       <div class="pager"><button aria-label="Previous quote">←</button><button aria-label="Next quote">→</button></div>
     </section>
     <section class="engineering" id="engineering">
-      <h2>Engineering projects</h2>
-      <div class="study">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        <button aria-pressed="true" data-filter="all">All</button>
+        <button aria-pressed="false" data-filter="client">Client work</button>
+        <button aria-pressed="false" data-filter="personal">Personal</button>
+        <button aria-pressed="false" data-filter="engineering">Engineering</button>
+      </div>
+      <div class="project-row" data-group="client">
+        <a href="https://abhifurnituremall.vercel.app">Abhi Furniture Mall ↗</a>
+        <span>Client · TypeScript · 2026</span>
+      </div>
+      <div class="project-row" data-group="client">
+        <a href="https://ranastores.vercel.app">Rana Stores ↗</a>
+        <span>Client · HTML · 2026</span>
+      </div>
+      <div class="project-row" data-group="client">
+        <a href="https://nandini-portfolio-bay.vercel.app">Nandini ↗</a>
+        <span>Client · JavaScript · 2026</span>
+      </div>
+      <div class="project-row" data-group="personal">
+        <a href="https://inkwellreveries.vercel.app/">Inkwell Reveries ↗</a>
+        <span>Personal · JavaScript · 2026</span><a href="https://github.com/Winter23879/Inkwell-Reveries" aria-label="Inkwell Reveries on GitHub">GitHub ↗</a>
+      </div>
+      <div class="study" data-group="engineering">
         <canvas class="signal-art" aria-hidden="true"></canvas>
         <div>
-          <small>Electrical engineering · Simulink</small>
+          <small>Final-year B.Tech major project · Simulink · 2026</small>
           <h3 id="study-title">Grid-Interfaced Hybrid System Performance Improvement with
             <button class="term" aria-describedby="dpfc">DPFC<span role="tooltip" id="dpfc">Distributed Power Flow Controller</span></button>
             using
@@ -126,7 +161,7 @@
           <button class="open-study" aria-haspopup="dialog" aria-describedby="study-title" onclick="document.getElementById('visit').showModal()">View project ↗</button>
         </div>
       </div>
-      <div class="study kurono" id="kurono">
+      <div class="study kurono" id="kurono" data-group="personal engineering">
         <div>
           <small>Java · Front-end project · 3rd year B.Tech</small>
           <h3>Kurono — Wallpaper archive</h3>
@@ -142,10 +177,27 @@
         </form>
       </dialog>
     </section>
-    <section class="partner" id="partner">
-      <div><small>Ongoing work</small><h2>Need a hand<br>after launch?</h2>
-      <a class="pill light" href="mailto:saikrishnam966@gmail.com?subject=Monthly%20site%20updates">Discuss monthly updates</a></div>
-      <ul><li>New pages and product launches</li><li>Changes to copy and images</li><li>Small fixes and mobile checks</li><li>One point of contact</li></ul>
+    <section id="hire" aria-labelledby="hire-title">
+      <div class="hire-art" id="services">
+        <h2 id="hire-title">Hire me for:</h2>
+        <svg viewBox="-160 -92 320 184" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M-155 0H155M0-88V88" stroke-opacity=".22" stroke-dasharray="2 5"/>
+          <g class="hire-traces"></g>
+          <circle r="3" fill="white" stroke="none"/>
+        </svg>
+      </div>
+      <div class="hire-services" id="web">
+        <a href="#contact">SaaS websites</a>
+        <a href="#contact">Portfolios</a>
+        <a href="#contact">Landing pages</a>
+        <a href="#contact">Online shops</a>
+        <a href="#contact">Contact forms</a>
+        <a href="#contact">Publishing sites</a>
+        <a id="ui" href="#contact">Interface design</a>
+        <a href="#contact">Web animation</a>
+        <a id="film" href="#contact">Film editing</a>
+        <a href="#contact">Monthly site updates</a>
+      </div>
     </section>
     <section class="split" id="about">
       <figure class="signature" aria-hidden="true">
@@ -168,10 +220,23 @@
         <h2>About me</h2>
         <p>I’m Winter, an independent designer, developer and film editor based in Nellore, Andhra Pradesh.</p>
         <p>I co-founded <a href="https://rootzerodesk.vercel.app/about">Root Zero</a>, a digital studio that builds websites, writes résumés and creates social media content.</p>
-        <p>I like being the person who sketches a page and the one who gets it working on a phone. It means I can change my mind about the layout as soon as I try it.</p>
-        <p>In <a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a>, Dev is out of work and trying to build a life for himself while fighting for the legal right to adopt a little girl.</p>
+        <p>I sketch pages in Figma and build them myself. Trying a layout on my phone often changes where I put things.</p>
+        <p>I publish my stories on <a href="https://inkwellreveries.vercel.app/">Inkwell Reveries</a>, a site I built for my fiction. One of them, <a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a>, follows Dev as he tries to build a life for himself while fighting for the legal right to adopt a little girl.</p>
         <p>I’m also writing <em>Aathi</em>, an ongoing story rooted in the folklore of the Cauvery delta. It follows a forensic pathologist drawn into a village’s secrets.</p>
+        <a href="assets/Winter-Resume.pdf" download>Download résumé (PDF) ↓</a>
       </div>
+    </section>
+    <section class="split" id="journey">
+      <h2>My journey</h2>
+      <ol class="timeline">
+        <li>
+          <h3>B.Tech in Electrical Engineering</h3>
+          <p>In my third year, I built the front end of Kurono, a wallpaper archive, for a Java project.</p>
+          <p>For my <strong>final-year major project</strong>, my team used Simulink to study how changes to the DC link between two converters affected voltage in a grid-connected wind and solar power system.</p>
+        </li>
+        <li><h3>Design and writing</h3><p>Publishing my own fiction gave me a reason to build Inkwell Reveries. I could try out the type size and spacing on a whole chapter on my phone.</p></li>
+        <li><h3>Today · Root Zero</h3><p>At Root Zero, I design and build websites for shops and independent creatives, from the first sketch through launch.</p></li>
+      </ol>
     </section>
     <section id="questions" class="split">
       <div><h2>Before we start</h2><a class="pill" href="#contact">Ask me a question ↓</a></div>
@@ -183,7 +248,7 @@
         <details><summary>Do I need all the copy ready?</summary><p>A rough draft is enough to start. A real product description or a paragraph from your bio helps me get the spacing right.</p></details>
         <details><summary>Can we keep my current domain?</summary><p>Yes. We can preview the new site on a separate link and point your domain to it once you’ve checked the pages.</p></details>
         <details><summary>Can I make changes myself?</summary><p>If you update prices or publish regularly, show me how you do that now. We can plan an editor around the parts you change most.</p></details>
-        <details><summary>What happens after launch?</summary><p>I can walk you through the files or stay involved for <a href="#partner">monthly updates</a>. We’ll decide what you need before I quote.</p></details>
+        <details id="partner"><summary>What happens after launch?</summary><p>I can walk you through the files or handle monthly updates, including new pages, product launches, copy and image changes, small fixes and mobile checks. <a href="mailto:saikrishnam966@gmail.com?subject=Monthly%20site%20updates">Discuss monthly support ↗</a></p></details>
       </div>
     </section>
     <section id="contact" class="split" aria-labelledby="contact-title">
@@ -206,10 +271,10 @@
   <footer>
     <canvas class="emblem" aria-hidden="true"></canvas>
     <div class="directory">
-      <div><h3>Winter</h3><a href="#about">About me</a><a href="#works">Selected work</a><a href="#questions">FAQ</a></div>
-      <div><h3>Projects</h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture</a><a href="https://ranastores.vercel.app">Rana Stores</a><a href="https://nandini-portfolio-bay.vercel.app">Nandini</a><a href="https://kurono.pages.dev/">Kurono</a></div>
+      <div><h3>Winter</h3><a href="#about">About me</a><a href="#journey">My journey</a><a href="#tools">Tools I use</a><a href="#works">Selected work</a><a href="#questions">FAQ</a></div>
+      <div><h3>Projects</h3><a href="https://abhifurnituremall.vercel.app">Abhi Furniture</a><a href="https://ranastores.vercel.app">Rana Stores</a><a href="https://nandini-portfolio-bay.vercel.app">Nandini</a><a href="https://kurono.pages.dev/">Kurono</a><a href="https://inkwellreveries.vercel.app/">Inkwell Reveries</a></div>
       <div><h3>Services</h3><a href="#web">Websites</a><a href="#ui">Interfaces</a><a href="#film">Film editing</a><a href="#partner">Monthly support</a></div>
-      <div><h3>Writing</h3><a href="https://inkwellreveries.vercel.app/">Inkwell Reveries</a><a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a></div>
+      <div><h3>Stories</h3><a href="https://inkwellreveries.vercel.app/#/cold-filter-coffee">Cold Filter Coffee</a></div>
       <div><h3>Contact</h3><a href="mailto:saikrishnam966@gmail.com">Email</a><a href="https://wa.me/917997973038">WhatsApp ↗</a><a href="https://github.com/Winter23879">GitHub ↗</a></div>
     </div>
     <svg class="wordmark" viewBox="0 0 1000 160" aria-hidden="true"><text x="-10" y="150" textLength="1020" lengthAdjust="spacingAndGlyphs">WINTER</text></svg>
